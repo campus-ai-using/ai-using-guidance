@@ -1,5 +1,7 @@
 # ai-using-guidance
 
+[中文](README.md) · [English](README.en.md)
+
 > 项目名：`ai-using-guidance`　课程名：**AI 小课堂**
 >
 > 一个免费的 AI 素养学习项目：帮助小学生有效、批判、负责任地使用 AI，并保持独立思考。
@@ -185,7 +187,8 @@ ai-using-guidance/
 │   ├── ISSUE_TEMPLATE/
 │   └── workflows/pages.yml     # 部署 web/ 到 GitHub Pages
 ├── .gitignore
-└── README.md
+├── README.md
+└── README.en.md
 ```
 
 ## 7. 隐私与安全
