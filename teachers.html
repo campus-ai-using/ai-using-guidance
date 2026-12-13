@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>老师 / 家长页面 | Campus-ai-health</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">← 回到首页</a>
+    <span>老师 / 家长页面</span>
+  </header>
+
+  <main class="container">
+    <h1>给老师和家长的说明</h1>
+    <p>这个网站帮助 9–12 岁的孩子养成有效、批判、负责任地使用 AI 的习惯，同时保持独立思考。4 个关卡全部完成大约需要 20–30 分钟，适合一节课使用，也适合亲子一起玩。</p>
+
+    <h2>安全与隐私</h2>
+    <ul>
+      <li>不需要注册，不收集姓名、学校、照片等任何个人信息。</li>
+      <li>网站里没有真实的 AI 聊天，所有"AI 的回答"都是预先写好的示例。</li>
+      <li>学习进度和测验成绩只保存在当前设备的浏览器里，不会上传。</li>
+    </ul>
+
+    <h2>各关卡的教学目标与讨论问题</h2>
+    <p class="todo">【示例】以下内容待内容负责人完善。</p>
+
+    <section class="teacher-module">
+      <h3>关卡 1 · 有效使用：怎么跟 AI 说话</h3>
+      <p><strong>目标：</strong>知道清楚的提问能得到更有用的回答，会说清"我是谁、想要什么、想要什么样的回答"。</p>
+      <p><strong>讨论：</strong>你问过 AI 一个它没听懂的问题吗？后来是怎么改的？</p>
+    </section>
+
+    <section class="teacher-module">
+      <h3>关卡 2 · 批判思考：AI 也会说错话</h3>
+      <p><strong>目标：</strong>知道 AI 会出错，重要信息要找第二个可靠来源核对。</p>
+      <p><strong>讨论：</strong>除了课本和老师，还有哪些地方可以帮你核对一个说法？</p>
+    </section>
+
+    <section class="teacher-module">
+      <h3>关卡 3 · 负责任：守护小秘密</h3>
+      <p><strong>目标：</strong>能说出哪些个人信息不能告诉 AI；用了 AI 会诚实说明。</p>
+      <p><strong>讨论：</strong>为什么用了 AI 要告诉老师？不说会怎么样？</p>
+    </section>
+
+    <section class="teacher-module">
+      <h3>关卡 4 · 独立思考：AI 是教练</h3>
+      <p><strong>目标：</strong>分清"让 AI 帮我学会"和"让 AI 替我做"。</p>
+      <p><strong>讨论：</strong>说一件你可以请 AI 当教练帮你练习的事情。</p>
+    </section>
+
+    <h2>这台设备上的测验结果</h2>
+    <p>课堂测试时，可以在孩子做完后打开这一页，把课前 / 课后成绩抄到匿名记录表里，然后点"清除进度"，再给下一位同学使用。</p>
+    <table>
+      <thead>
+        <tr><th>关卡</th><th>课前测验</th><th>课后测验</th><th>已完成</th></tr>
+      </thead>
+      <tbody id="local-results">
+        <tr data-module="1-effective"><td>1 · 有效使用</td><td class="pre"></td><td class="post"></td><td class="done"></td></tr>
+        <tr data-module="2-critical"><td>2 · 批判思考</td><td class="pre"></td><td class="post"></td><td class="done"></td></tr>
+        <tr data-module="3-responsible"><td>3 · 负责任</td><td class="pre"></td><td class="post"></td><td class="done"></td></tr>
+        <tr data-module="4-independent"><td>4 · 独立思考</td><td class="pre"></td><td class="post"></td><td class="done"></td></tr>
+      </tbody>
+    </table>
+    <p><button class="btn secondary small" type="button" data-reset>清除进度</button></p>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关卡 4 · AI 是教练 | Campus-ai-health</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="4-independent">
+  <header class="site-header">
+    <a class="brand" href="../index.html">← 回到首页</a>
+    <span class="step-bar" aria-live="polite"></span>
+  </header>
+
+  <!-- 说明：标有【示例】的内容是占位用的示例，等内容负责人替换。 -->
+  <main class="container">
+
+    <section class="step">
+      <span class="step-label">课前小测验</span>
+      <h1>先来试试看，你知道多少？</h1>
+      <p>答错也没关系，学完还会再做一次。</p>
+      <div class="quiz" data-quiz="pre" id="quiz-4">
+        <div class="question">
+          <p class="prompt">1. 有道数学题不会做，怎么用 AI 最好？</p>
+          <button class="choice" type="button">让 AI 直接给答案，抄上去</button>
+          <button class="choice" type="button" data-correct>请 AI 一步一步提示，自己算出来</button>
+          <button class="choice" type="button">干脆不做了</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">2. 让 AI 写好作文直接交上去，会怎样？</p>
+          <button class="choice" type="button">没关系，作文分数高就行</button>
+          <button class="choice" type="button" data-correct>自己没有学会写作文</button>
+          <button class="choice" type="button">以后写作文会更厉害</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">3. AI 最像下面哪一个？</p>
+          <button class="choice" type="button" data-correct>帮你练习、给你提示的教练</button>
+          <button class="choice" type="button">替你考试的人</button>
+          <button class="choice" type="button">什么答案都对的机器</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <p class="quiz-result" hidden></p>
+      </div>
+      <div class="nav"><span></span><button class="btn" type="button" data-next>开始学习 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">小故事</span>
+      <h2>乐乐的作文</h2>
+      <div class="story">
+        <p>【示例】晚上乐乐要写一篇作文《我的周末》。</p>
+        <p>他想：「让 AI 帮我写好，我抄一遍就行了。」</p>
+      </div>
+      <p>这样做会怎么样呢？</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">想一想</span>
+      <h2>教练陪你练，比赛靠你自己</h2>
+      <p>【示例】AI 可以给提示、讲方法、帮你检查。</p>
+      <p>但<strong>思考和动手的是你自己</strong>，这样本领才会长在你身上。</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">你来选</span>
+      <h2>帮乐乐做个决定</h2>
+      <div class="question">
+        <p class="prompt">乐乐应该怎么用 AI 写作文？</p>
+        <button class="choice" type="button" data-feedback="第二天老师让大家在课堂上现场写作文，乐乐不知道怎么下笔……换个做法试试？">让 AI 写好，直接抄</button>
+        <button class="choice" type="button" data-correct data-feedback="乐乐先自己写，再请 AI 指出哪里可以写得更生动。作文是他自己写的，而且越写越好！">先自己写，再请 AI 提修改建议</button>
+        <button class="choice" type="button" data-feedback="一点不用也可以，但遇到卡住的地方，请 AI 给点思路其实能帮你学得更快。">完全不用 AI，卡住了也硬撑</button>
+        <p class="feedback" hidden></p>
+      </div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">课后小测验</span>
+      <h2>再做一次，看看你进步了没有</h2>
+      <div class="quiz" data-quiz="post" data-clone-of="quiz-4"></div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">一句话记住</span>
+      <h2>今天学到的</h2>
+      <p class="motto">【示例】AI 是教练，<br>不是替身。</p>
+      <div class="nav">
+        <button class="btn secondary" type="button" data-prev>← 上一步</button>
+        <a class="btn" href="../index.html" data-complete>完成关卡 ✓</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

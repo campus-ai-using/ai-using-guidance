@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关卡 2 · AI 也会说错话 | Campus-ai-health</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="2-critical">
+  <header class="site-header">
+    <a class="brand" href="../index.html">← 回到首页</a>
+    <span class="step-bar" aria-live="polite"></span>
+  </header>
+
+  <!-- 说明：标有【示例】的内容是占位用的示例，等内容负责人替换。 -->
+  <main class="container">
+
+    <section class="step">
+      <span class="step-label">课前小测验</span>
+      <h1>先来试试看，你知道多少？</h1>
+      <p>答错也没关系，学完还会再做一次。</p>
+      <div class="quiz" data-quiz="pre" id="quiz-2">
+        <div class="question">
+          <p class="prompt">1. AI 说的话一定对吗？</p>
+          <button class="choice" type="button">一定对，AI 什么都知道</button>
+          <button class="choice" type="button" data-correct>不一定，AI 有时也会说错</button>
+          <button class="choice" type="button">一定错，不能用 AI</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">2. AI 说的和课本不一样，你先做什么？</p>
+          <button class="choice" type="button">直接相信 AI</button>
+          <button class="choice" type="button" data-correct>查一查可靠的资料，或者问问老师</button>
+          <button class="choice" type="button">随便选一个</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">3. 下面哪种是好的核对方法？</p>
+          <button class="choice" type="button">把同一个问题再问 AI 一遍</button>
+          <button class="choice" type="button">看哪个回答说得最肯定</button>
+          <button class="choice" type="button" data-correct>翻课本、问老师、查正规的百科</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <p class="quiz-result" hidden></p>
+      </div>
+      <div class="nav"><span></span><button class="btn" type="button" data-next>开始学习 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">小故事</span>
+      <h2>熊猫爱吃鱼？</h2>
+      <div class="story">
+        <p>【示例】乐乐问 AI：「熊猫吃什么？」</p>
+        <p>AI 很肯定地说：「熊猫主要吃鱼。」乐乐差点就写进了作业里……</p>
+      </div>
+      <p>你觉得 AI 说得对吗？</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">想一想</span>
+      <h2>说得很肯定，不等于说得对</h2>
+      <p>【示例】AI 有时会一本正经地说错话，自己却不知道。</p>
+      <p>重要的事情，要找<strong>第二个可靠的来源</strong>核对一下。</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">找错误游戏</span>
+      <h2>AI 的回答里藏着一个错误</h2>
+      <div class="question">
+        <p class="prompt">AI 说了下面三句话，点出说错的那一句：</p>
+        <button class="choice" type="button" data-feedback="这句是对的：企鹅确实是鸟，只是不会飞。再找找看！">企鹅是一种鸟。</button>
+        <button class="choice" type="button" data-correct data-feedback="找到了！野生企鹅几乎都生活在南半球，北极没有野生企鹅。你像侦探一样发现了 AI 的错误！">企鹅生活在北极。</button>
+        <button class="choice" type="button" data-feedback="这句是对的：企鹅很会游泳。再找找看！">企鹅很会游泳。</button>
+        <p class="feedback" hidden></p>
+      </div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">课后小测验</span>
+      <h2>再做一次，看看你进步了没有</h2>
+      <div class="quiz" data-quiz="post" data-clone-of="quiz-2"></div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">一句话记住</span>
+      <h2>今天学到的</h2>
+      <p class="motto">【示例】AI 说的话，<br>先想一想，再查一查。</p>
+      <div class="nav">
+        <button class="btn secondary" type="button" data-prev>← 上一步</button>
+        <a class="btn" href="../index.html" data-complete>完成关卡 ✓</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

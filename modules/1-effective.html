@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关卡 1 · 怎么跟 AI 说话 | Campus-ai-health</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="1-effective">
+  <header class="site-header">
+    <a class="brand" href="../index.html">← 回到首页</a>
+    <span class="step-bar" aria-live="polite"></span>
+  </header>
+
+  <!-- 说明：标有【示例】的内容是占位用的示例，等内容负责人替换。
+       每个模块结构相同：课前测验 → 场景 → 讲解 → 互动练习 → 课后测验 → 一句话记住 -->
+  <main class="container">
+
+    <!-- 第 1 步：课前小测验（3 题） -->
+    <section class="step">
+      <span class="step-label">课前小测验</span>
+      <h1>先来试试看，你知道多少？</h1>
+      <p>答错也没关系，学完还会再做一次。</p>
+      <div class="quiz" data-quiz="pre" id="quiz-1">
+        <div class="question">
+          <p class="prompt">1. 想让 AI 推荐书，哪个问法更好？</p>
+          <button class="choice" type="button">「推荐书」</button>
+          <button class="choice" type="button" data-correct>「我 10 岁，喜欢恐龙，推荐 3 本适合我读的科普书」</button>
+          <button class="choice" type="button">「随便说点什么」</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">2. AI 的回答不是你想要的，可以怎么办？</p>
+          <button class="choice" type="button">不用 AI 了</button>
+          <button class="choice" type="button" data-correct>补充更多信息，再问一次</button>
+          <button class="choice" type="button">把同一句话再打一遍</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">3. 一个好问题，通常要说清楚什么？</p>
+          <button class="choice" type="button">只要一个词就够了</button>
+          <button class="choice" type="button" data-correct>我是谁、我想要什么、想要什么样的回答</button>
+          <button class="choice" type="button">越长越好，什么都写上</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <p class="quiz-result" hidden></p>
+      </div>
+      <div class="nav"><span></span><button class="btn" type="button" data-next>开始学习 →</button></div>
+    </section>
+
+    <!-- 第 2 步：场景 -->
+    <section class="step" hidden>
+      <span class="step-label">小故事</span>
+      <h2>乐乐的植物观察</h2>
+      <div class="story">
+        <p>【示例】周末乐乐要观察植物。他只对 AI 说了两个字：「植物」。</p>
+        <p>AI 讲了一大堆光合作用的公式，乐乐一句也看不懂。</p>
+      </div>
+      <p>为什么 AI 没帮上忙呢？</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <!-- 第 3 步：讲解 -->
+    <section class="step" hidden>
+      <span class="step-label">想一想</span>
+      <h2>AI 猜不到你在想什么</h2>
+      <p>【示例】AI 不认识你，不知道你几岁，也不知道你想做什么。</p>
+      <p>问问题时说清楚 3 件事：<strong>我是谁、我想要什么、想要什么样的回答。</strong></p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <!-- 第 4 步：互动练习（可以多次尝试，每个选项都展示后果） -->
+    <section class="step" hidden>
+      <span class="step-label">动手试试</span>
+      <h2>帮乐乐改一改问题</h2>
+      <div class="question">
+        <p class="prompt">乐乐应该怎么问？</p>
+        <button class="choice" type="button" data-feedback="AI 回答：「植物是一类能进行光合作用的生物……」还是太难了，乐乐看不懂。">「植物是什么？」</button>
+        <button class="choice" type="button" data-correct data-feedback="AI 回答：「你可以观察叶子的形状、颜色，每天量一量它长高了多少……」乐乐马上知道该怎么做了！">「我上三年级，周末要观察家里的一盆花，请告诉我可以观察哪些地方，用简单的话说。」</button>
+        <button class="choice" type="button" data-feedback="AI 回答：「你想了解植物的哪方面呢？」AI 还是不知道乐乐要什么，又得重新问。">「快点告诉我植物的事！」</button>
+        <p class="feedback" hidden></p>
+      </div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <!-- 第 5 步：课后小测验（题目自动复制课前测验） -->
+    <section class="step" hidden>
+      <span class="step-label">课后小测验</span>
+      <h2>再做一次，看看你进步了没有</h2>
+      <div class="quiz" data-quiz="post" data-clone-of="quiz-1"></div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <!-- 第 6 步：一句话记住 -->
+    <section class="step" hidden>
+      <span class="step-label">一句话记住</span>
+      <h2>今天学到的</h2>
+      <p class="motto">【示例】说清谁、要什么、怎么答，<br>AI 才能帮到你。</p>
+      <div class="nav">
+        <button class="btn secondary" type="button" data-prev>← 上一步</button>
+        <a class="btn" href="../index.html" data-complete>完成关卡 ✓</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

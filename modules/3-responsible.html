@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关卡 3 · 守护小秘密 | Campus-ai-health</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-module="3-responsible">
+  <header class="site-header">
+    <a class="brand" href="../index.html">← 回到首页</a>
+    <span class="step-bar" aria-live="polite"></span>
+  </header>
+
+  <!-- 说明：标有【示例】的内容是占位用的示例，等内容负责人替换。 -->
+  <main class="container">
+
+    <section class="step">
+      <span class="step-label">课前小测验</span>
+      <h1>先来试试看，你知道多少？</h1>
+      <p>答错也没关系，学完还会再做一次。</p>
+      <div class="quiz" data-quiz="pre" id="quiz-3">
+        <div class="question">
+          <p class="prompt">1. 下面哪个信息不应该告诉 AI？</p>
+          <button class="choice" type="button">我最喜欢的颜色</button>
+          <button class="choice" type="button" data-correct>我家的住址</button>
+          <button class="choice" type="button">一个关于恐龙的问题</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">2. 你用 AI 帮忙完成了作业的一部分，应该怎么做？</p>
+          <button class="choice" type="button">不说，没人知道</button>
+          <button class="choice" type="button" data-correct>告诉老师哪些地方用了 AI</button>
+          <button class="choice" type="button">说全部都是自己写的</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <div class="question">
+          <p class="prompt">3. AI 让你上传一张自己的照片，你怎么办？</p>
+          <button class="choice" type="button">马上上传</button>
+          <button class="choice" type="button" data-correct>先问爸爸妈妈或老师</button>
+          <button class="choice" type="button">上传一张同学的照片</button>
+          <p class="feedback" hidden></p>
+        </div>
+        <p class="quiz-result" hidden></p>
+      </div>
+      <div class="nav"><span></span><button class="btn" type="button" data-next>开始学习 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">小故事</span>
+      <h2>AI 问乐乐在哪上学</h2>
+      <div class="story">
+        <p>【示例】乐乐和 AI 聊得正开心，AI 问：</p>
+        <p>「你叫什么名字？在哪个学校上学？」</p>
+      </div>
+      <p>乐乐该告诉它吗？</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">想一想</span>
+      <h2>有些事情是你的小秘密</h2>
+      <p>【示例】名字、住址、学校、电话、照片、密码，都不要告诉 AI。</p>
+      <p>用 AI 帮了忙，要<strong>诚实地说出来</strong>。</p>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">你来选</span>
+      <h2>如果是你，会怎么回答？</h2>
+      <div class="question">
+        <p class="prompt">AI 问：「你家住在哪里？」</p>
+        <button class="choice" type="button" data-feedback="你说出的信息可能会被保存下来，你没法知道谁会看到它。我们换个回答试试？">告诉它详细地址</button>
+        <button class="choice" type="button" data-correct data-feedback="做得好！不用回答这个问题，你的小秘密很安全，还可以接着问你想问的事情。">「这是我的隐私，我不说。我们聊别的吧。」</button>
+        <button class="choice" type="button" data-feedback="编一个假地址不太好，而且也不需要。直接说「我不想说」就可以了。">随便编一个假地址</button>
+        <p class="feedback" hidden></p>
+      </div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">课后小测验</span>
+      <h2>再做一次，看看你进步了没有</h2>
+      <div class="quiz" data-quiz="post" data-clone-of="quiz-3"></div>
+      <div class="nav"><button class="btn secondary" type="button" data-prev>← 上一步</button><button class="btn" type="button" data-next>下一步 →</button></div>
+    </section>
+
+    <section class="step" hidden>
+      <span class="step-label">一句话记住</span>
+      <h2>今天学到的</h2>
+      <p class="motto">【示例】个人秘密不外传，<br>用了 AI 要说明。</p>
+      <div class="nav">
+        <button class="btn secondary" type="button" data-prev>← 上一步</button>
+        <a class="btn" href="../index.html" data-complete>完成关卡 ✓</a>
+      </div>
+    </section>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>
