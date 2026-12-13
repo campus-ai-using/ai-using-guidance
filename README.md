@@ -8,7 +8,7 @@
 >
 > A free AI literacy project that helps primary school students learn to use AI effectively, critically and responsibly, while keeping their own independent thinking.
 
-[公开版在线体验](https://campus-ai-using.github.io/ai-using-guidance/) · [校园版说明](school/README.md) · [提交 Issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
+[中文在线体验](https://campus-ai-using.github.io/ai-using-guidance/) · [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [校园版说明](school/README.md) · [提交 Issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
 
 ---
 
@@ -44,7 +44,8 @@
 ### 2.1 公开静态版
 
 - 品牌：**AI 小课堂**
-- 在线地址：<https://campus-ai-using.github.io/ai-using-guidance/>
+- 中文在线地址：<https://campus-ai-using.github.io/ai-using-guidance/>
+- 英文在线地址：<https://campus-ai-using.github.io/ai-using-guidance/en/>
 - 无需注册、无后端、无第三方统计
 - 老师 / 家长页提供教学指南、讨论问题和反馈方式
 - 没有课堂观察记录表；需要完整答题记录时使用校园版
@@ -170,6 +171,7 @@ ai-using-guidance/
 ├── web/                        # 公开静态版：AI 小课堂
 │   ├── index.html
 │   ├── teachers.html           # 老师 / 家长教学指南与反馈
+│   ├── en/                     # English edition
 │   ├── modules/                # 四个模块
 │   ├── css/
 │   ├── js/
@@ -221,6 +223,8 @@ ai-using-guidance/
 | 项目 | 状态 |
 |---|---|
 | 公开版四个模块 | 通过 |
+| 公开版英文页面（测验 / 进度 / 重置） | 通过 |
+| 中英文切换链接 | 通过 |
 | 课前 / 课后小测 | 通过，满分 3/3 |
 | “找错误”互动 | 通过 |
 | 学习进度 / 清除进度 | 通过 |
@@ -257,6 +261,7 @@ ai-using-guidance/
 - [x] 完成 4 个模块大纲
 - [x] 完成模块 1–4
 - [x] 完成公开静态版 `web/`
+- [x] 完成公开版中英文两个版本
 - [x] 完成校园版 `school/`（后端、老师后台、启动器）
 - [x] 填写项目联系邮箱
 - [x] 部署 GitHub Pages

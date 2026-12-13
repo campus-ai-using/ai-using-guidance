@@ -6,7 +6,7 @@
 >
 > A free AI literacy project that helps primary school students learn to use AI effectively, critically and responsibly, while maintaining their own independent thinking.
 
-[Live public edition](https://campus-ai-using.github.io/ai-using-guidance/) · [Campus edition guide (Chinese)](school/README.md) · [Open an issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
+[English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [Chinese site](https://campus-ai-using.github.io/ai-using-guidance/) · [Campus edition guide (Chinese)](school/README.md) · [Open an issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
 
 ---
 
@@ -42,7 +42,8 @@ The project is split into two independent subprojects that share the same four m
 ### 2.1 Public Static Edition
 
 - Brand: **AI 小课堂 (AI Classroom)**
-- Live site: <https://campus-ai-using.github.io/ai-using-guidance/>
+- Chinese site: <https://campus-ai-using.github.io/ai-using-guidance/>
+- English site: <https://campus-ai-using.github.io/ai-using-guidance/en/>
 - No registration, no backend, no third-party analytics
 - The teacher/parent page provides a teaching guide, discussion questions, and feedback channels
 - It does not include a classroom observation record sheet; use the campus edition when full records are needed
@@ -168,6 +169,7 @@ ai-using-guidance/
 ├── web/                        # Public static edition: AI Classroom
 │   ├── index.html
 │   ├── teachers.html           # Teacher/parent guide and feedback
+│   ├── en/                     # English edition
 │   ├── modules/                # Four modules
 │   ├── css/
 │   ├── js/
@@ -219,6 +221,8 @@ Self-test results as of 2026-12-13:
 | Item | Status |
 |---|---|
 | Public edition: four modules | Passed |
+| English public pages (quizzes, progress, reset) | Passed |
+| Chinese/English language switch links | Passed |
 | Pre-lesson/post-lesson quizzes | Passed; full score 3/3 |
 | Find-the-error interaction | Passed |
 | Learning progress / reset progress | Passed |
@@ -257,6 +261,7 @@ Self-test results as of 2026-12-13:
 - [x] Complete outlines for the four modules
 - [x] Complete Modules 1–4
 - [x] Complete the public static edition (`web/`)
+- [x] Complete the Chinese and English public editions
 - [x] Complete the campus edition (`school/`: backend, teacher dashboard, launchers)
 - [x] Add project contact emails
 - [x] Deploy to GitHub Pages

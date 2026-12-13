@@ -9,13 +9,95 @@
 
   var STORAGE_KEY = "campus-ai-progress-v1";
   var MEMORY_STORE = null;
+  var LANG = (document.documentElement.lang || "zh")
+    .toLowerCase()
+    .indexOf("en") === 0
+    ? "en"
+    : "zh";
 
   var MODULE_NAMES = {
-    "1": "有效使用",
-    "2": "批判思考",
-    "3": "负责任",
-    "4": "独立思考"
+    zh: {
+      "1": "有效使用",
+      "2": "批判思考",
+      "3": "负责任",
+      "4": "独立思考"
+    },
+    en: {
+      "1": "Effective use",
+      "2": "Critical thinking",
+      "3": "Responsible use",
+      "4": "Independent thinking"
+    }
   };
+
+  var TEXT = {
+    zh: {
+      notStarted: "未开始",
+      inProgress: "学习中",
+      completed: "已完成",
+      pre: "课前",
+      post: "课后",
+      noQuizRecords: "还没有小测记录。完成一次小测后，这里会显示结果。",
+      unanswered: function (count) {
+        return "还有 " + count + " 道题没有选答案，选完再提交吧。";
+      },
+      quizResult: function (score, total) {
+        return (
+          "你答对了 " +
+          score +
+          " / " +
+          total +
+          " 题。" +
+          (score === total
+            ? "全部正确，太棒了！"
+            : "看看下面的解释，再试一次也可以。")
+        );
+      },
+      resetConfirm: "要清除这台设备上的学习进度和小测记录吗？清除后不能恢复。",
+      cleared: "已清除",
+      clearProgress: "清除本机进度",
+      summaryLabel: function (moduleId, name, stage) {
+        return "模块 " + moduleId + " · " + name + "（" + stage + "）";
+      }
+    },
+    en: {
+      notStarted: "Not started",
+      inProgress: "In progress",
+      completed: "Completed",
+      pre: "Pre-lesson",
+      post: "Post-lesson",
+      noQuizRecords:
+        "No quiz records yet. Complete a quiz and the result will appear here.",
+      unanswered: function (count) {
+        return count === 1
+          ? "There is 1 unanswered question. Choose an answer before submitting."
+          : "There are " +
+              count +
+              " unanswered questions. Choose an answer for each question before submitting.";
+      },
+      quizResult: function (score, total) {
+        return (
+          "You got " +
+          score +
+          " / " +
+          total +
+          " correct." +
+          (score === total
+            ? " Perfect!"
+            : " Read the explanations below, then try again if you like.")
+        );
+      },
+      resetConfirm:
+        "Clear the learning progress and quiz records on this device? This cannot be undone.",
+      cleared: "Cleared",
+      clearProgress: "Clear progress on this device",
+      summaryLabel: function (moduleId, name, stage) {
+        return "Module " + moduleId + " · " + name + " (" + stage + ")";
+      }
+    }
+  };
+
+  var T = TEXT[LANG];
 
   /* ---------- 进度存储 ---------- */
 
@@ -136,7 +218,7 @@
 
   function countCompleted(state) {
     return state.completed.filter(function (id) {
-      return Object.prototype.hasOwnProperty.call(MODULE_NAMES, id);
+      return Object.prototype.hasOwnProperty.call(MODULE_NAMES[LANG], id);
     }).length;
   }
 
@@ -179,12 +261,12 @@
 
       if (isDone) {
         node.classList.add("status-badge--done");
-        node.textContent = "已完成";
+        node.textContent = T.completed;
       } else if (isVisited) {
         node.classList.add("status-badge--active");
-        node.textContent = "学习中";
+        node.textContent = T.inProgress;
       } else {
-        node.textContent = "未开始";
+        node.textContent = T.notStarted;
       }
     });
 
@@ -206,9 +288,11 @@
 
         var parts = key.split("-");
         var moduleId = parts[0];
-        var stage = parts[1] === "pre" ? "课前" : "课后";
+        var stage = parts[1] === "pre" ? T.pre : T.post;
 
-        if (!Object.prototype.hasOwnProperty.call(MODULE_NAMES, moduleId)) {
+        if (
+          !Object.prototype.hasOwnProperty.call(MODULE_NAMES[LANG], moduleId)
+        ) {
           return null;
         }
 
@@ -231,7 +315,7 @@
     if (!entries.length) {
       var empty = document.createElement("p");
       empty.className = "muted";
-      empty.textContent = "还没有小测记录。完成一次小测后，这里会显示结果。";
+      empty.textContent = T.noQuizRecords;
       host.appendChild(empty);
       return;
     }
@@ -244,14 +328,11 @@
       var label = document.createElement("span");
       var score = document.createElement("strong");
 
-      label.textContent =
-        "模块 " +
-        entry.moduleId +
-        " · " +
-        MODULE_NAMES[entry.moduleId] +
-        "（" +
-        entry.stage +
-        "）";
+      label.textContent = T.summaryLabel(
+        entry.moduleId,
+        MODULE_NAMES[LANG][entry.moduleId],
+        entry.stage
+      );
       score.textContent = entry.score + " / " + entry.total;
 
       item.appendChild(label);
@@ -462,8 +543,7 @@
         });
 
         if (missing.length) {
-          result.textContent =
-            "还有 " + missing.length + " 道题没有选答案，选完再提交吧。";
+          result.textContent = T.unanswered(missing.length);
           result.className = "quiz__result quiz__result--warn";
 
           missing[0].scrollIntoView({ block: "center" });
@@ -475,15 +555,7 @@
         }
 
         result.className = "quiz__result";
-        result.textContent =
-          "你答对了 " +
-          score +
-          " / " +
-          questions.length +
-          " 题。" +
-          (score === questions.length
-            ? "全部正确，太棒了！"
-            : "看看下面的解释，再试一次也可以。");
+        result.textContent = T.quizResult(score, questions.length);
 
         if (moduleId) {
           saveQuizResult(moduleId, stage, score, questions.length);
@@ -531,9 +603,7 @@
     }
 
     button.addEventListener("click", function () {
-      var confirmed = window.confirm(
-        "要清除这台设备上的学习进度和小测记录吗？清除后不能恢复。"
-      );
+      var confirmed = window.confirm(T.resetConfirm);
 
       if (!confirmed) {
         return;
@@ -542,9 +612,9 @@
       resetState();
       renderProgress();
 
-      button.textContent = "已清除";
+      button.textContent = T.cleared;
       window.setTimeout(function () {
-        button.textContent = "清除本机进度";
+        button.textContent = T.clearProgress;
       }, 2000);
     });
   }

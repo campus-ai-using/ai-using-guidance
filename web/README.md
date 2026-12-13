@@ -6,6 +6,7 @@
 - 不收集学生数据
 - 学习进度只保存在浏览器 localStorage
 - 老师 / 家长页提供教学指南和反馈方式
+- 中英文两个版本：`web/` 中文，`web/en/` English
 
 ## 本地预览
 
@@ -19,9 +20,10 @@ python3 -m http.server 8000
 
 ```text
 http://localhost:8000/web/
+http://localhost:8000/web/en/
 ```
 
-也可以直接双击 `web/index.html`。
+也可以直接双击 `web/index.html` 或 `web/en/index.html`。
 
 ## GitHub Pages
 

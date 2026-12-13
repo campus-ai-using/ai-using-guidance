@@ -1673,7 +1673,7 @@ tr:last-child td {
   }
 
   .module-sidebar a {
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .steps,
