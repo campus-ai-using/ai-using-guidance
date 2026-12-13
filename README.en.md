@@ -25,20 +25,18 @@
   <img alt="Privacy" src="https://img.shields.io/badge/privacy-no%20student%20tracking-126c34?style=flat-square">
 </p>
 
-<p align="center">[中文](README.md) · [English](README.en.md)</p>
-
 ---
 
 ## At a Glance
 
-| Item | Details |
-|---|---|
-| **Public edition** | Bilingual static website deployed on GitHub Pages |
-| **Campus edition** | Teacher's computer + LAN, Node.js backend, teacher dashboard |
-| **Four modules** | Effective use · Critical thinking · Responsible use · Independent thinking |
-| **Stack** | Vanilla HTML / CSS / JS · Node.js 18+ · local JSON |
-| **Privacy** | Public edition collects no data; campus edition uses anonymous codes only |
-| **Status** | Public site live; campus edition complete; classroom testing pending |
+| Item               | Details                                                                    |
+| ------------------ | -------------------------------------------------------------------------- |
+| **Public edition** | Bilingual static website deployed on GitHub Pages                          |
+| **Campus edition** | Teacher's computer + LAN, Node.js backend, teacher dashboard               |
+| **Four modules**   | Effective use · Critical thinking · Responsible use · Independent thinking |
+| **Stack**          | Vanilla HTML / CSS / JS · Node.js 18+ · local JSON                         |
+| **Privacy**        | Public edition collects no data; campus edition uses anonymous codes only  |
+| **Status**         | Public site live; campus edition complete; classroom testing pending       |
 
 ## Architecture
 
@@ -53,12 +51,12 @@ flowchart LR
 
 ## Quick Links
 
-| I want to… | Go to |
-|---|---|
-| Try it now | [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [Chinese site](https://campus-ai-using.github.io/ai-using-guidance/) |
-| Run it locally | [Quick start](#quick-start) |
-| View the campus edition | [Campus edition guide (Chinese)](school/README.md) |
-| Give feedback | [Feedback and contact](#feedback) |
+| I want to…              | Go to                                                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Try it now              | [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [Chinese site](https://campus-ai-using.github.io/ai-using-guidance/) |
+| Run it locally          | [Quick start](#quick-start)                                                                                                                    |
+| View the campus edition | [Campus edition guide (Chinese)](school/README.md)                                                                                             |
+| Give feedback           | [Feedback and contact](#feedback)                                                                                                              |
 
 ---
 
@@ -72,10 +70,10 @@ This project uses four short modules, stories, interactive exercises, and pre-le
 
 **Target users**
 
-| Role | Description |
-|---|---|
-| Primary users | Upper-grade students at partner primary schools (approximately 9–12 years old) |
-| Secondary users | Teachers (for classroom use), parents (using it with their children) |
+| Role            | Description                                                                    |
+| --------------- | ------------------------------------------------------------------------------ |
+| Primary users   | Upper-grade students at partner primary schools (approximately 9–12 years old) |
+| Secondary users | Teachers (for classroom use), parents (using it with their children)           |
 
 **SMART goals**
 
@@ -88,10 +86,10 @@ This project uses four short modules, stories, interactive exercises, and pre-le
 
 The project is split into two independent subprojects that share the same four modules.
 
-| Edition | Location | Access | Data |
-|---|---|---|---|
-| **Public static edition** | `web/` | GitHub Pages; works directly in a browser | Stored only in the student's browser localStorage |
-| **Campus edition** | `school/` | Runs on the teacher's computer; students access it over the local network | Stored on the teacher's computer under `school/data/` |
+| Edition                   | Location  | Access                                                                    | Data                                                  |
+| ------------------------- | --------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **Public static edition** | `web/`    | GitHub Pages; works directly in a browser                                 | Stored only in the student's browser localStorage     |
+| **Campus edition**        | `school/` | Runs on the teacher's computer; students access it over the local network | Stored on the teacher's computer under `school/data/` |
 
 ### 2.1 Public Static Edition
 
@@ -142,11 +140,11 @@ You can also open `web/index.html` directly.
 
 ### 3.2 Campus Edition
 
-| OS | How to start |
-|---|---|
-| Windows | Double-click `school/launcher/start-windows.bat` |
-| macOS | Double-click `school/launcher/start-macos.command`; if blocked, right-click → Open |
-| Linux | `bash school/launcher/start-linux.sh` |
+| OS      | How to start                                                                       |
+| ------- | ---------------------------------------------------------------------------------- |
+| Windows | Double-click `school/launcher/start-windows.bat`                                   |
+| macOS   | Double-click `school/launcher/start-macos.command`; if blocked, right-click → Open |
+| Linux   | `bash school/launcher/start-linux.sh`                                              |
 
 The launcher will:
 
@@ -187,12 +185,12 @@ First use:
 
 ## 4. Four Learning Modules
 
-| # | Module | What we tell children | Interaction |
-|---|---|---|---|
-| 1 | **Effective** | How to talk to AI so it understands | Prompt comparison + rewriting exercise |
-| 2 | **Critical** | AI can be wrong—can you spot it? | Find-the-error game |
-| 3 | **Responsible** | Which secrets should you never tell AI? | Scenario-based multiple choice |
-| 4 | **Independent** | AI is a coach, not someone who does your homework | Scenario choices + consequence display |
+| #   | Module          | What we tell children                             | Interaction                            |
+| --- | --------------- | ------------------------------------------------- | -------------------------------------- |
+| 1   | **Effective**   | How to talk to AI so it understands               | Prompt comparison + rewriting exercise |
+| 2   | **Critical**    | AI can be wrong—can you spot it?                  | Find-the-error game                    |
+| 3   | **Responsible** | Which secrets should you never tell AI?           | Scenario-based multiple choice         |
+| 4   | **Independent** | AI is a coach, not someone who does your homework | Scenario choices + consequence display |
 
 Every module follows the same structure:
 
@@ -204,15 +202,15 @@ Every module follows the same structure:
 
 ## 5. Technical Design
 
-| Item | Public static edition | Campus edition |
-|---|---|---|
-| Frontend | Vanilla HTML / CSS / JS | Reuses the four modules from the public edition |
-| Hosting | GitHub Pages | Runs locally on the teacher's computer |
-| Backend | None | Node.js 18+ (built-in modules, no npm dependencies) |
-| Database | None | Local JSON file |
-| Data location | Browser localStorage | `school/data/school-data.json` |
-| Teacher dashboard | None | `/teacher/`, password-protected |
-| Deployment | GitHub Actions | One-click launch scripts |
+| Item              | Public static edition   | Campus edition                                      |
+| ----------------- | ----------------------- | --------------------------------------------------- |
+| Frontend          | Vanilla HTML / CSS / JS | Reuses the four modules from the public edition     |
+| Hosting           | GitHub Pages            | Runs locally on the teacher's computer              |
+| Backend           | None                    | Node.js 18+ (built-in modules, no npm dependencies) |
+| Database          | None                    | Local JSON file                                     |
+| Data location     | Browser localStorage    | `school/data/school-data.json`                      |
+| Teacher dashboard | None                    | `/teacher/`, password-protected                     |
+| Deployment        | GitHub Actions          | One-click launch scripts                            |
 
 **Campus edition data file**
 
@@ -271,12 +269,12 @@ ai-using-guidance/
 
 ## 8. Feedback and Contact
 
-| Channel | Purpose | Notes |
-|---|---|---|
-| **Primary email** | `butelebao7@gmail.com` | Classroom test summaries, teacher observations, general contact |
-| **Backup email** | `khankhulun@gmail.com` | Use if the primary email does not reply |
-| **GitHub Issues** | Content suggestions, typos, page bugs | Public; do not include student information |
-| **Campus teacher dashboard** | View anonymous answer records and export CSV | Data stays on the teacher's computer |
+| Channel                      | Purpose                                      | Notes                                                           |
+| ---------------------------- | -------------------------------------------- | --------------------------------------------------------------- |
+| **Primary email**            | `butelebao7@gmail.com`                       | Classroom test summaries, teacher observations, general contact |
+| **Backup email**             | `khankhulun@gmail.com`                       | Use if the primary email does not reply                         |
+| **GitHub Issues**            | Content suggestions, typos, page bugs        | Public; do not include student information                      |
+| **Campus teacher dashboard** | View anonymous answer records and export CSV | Data stays on the teacher's computer                            |
 
 > For anything involving students, raw classroom data, or identifiable information, use email or the campus dashboard—not a public Issue.
 
@@ -284,40 +282,40 @@ ai-using-guidance/
 
 Self-test results as of 2026-12-13:
 
-| Item | Status |
-|---|---|
-| Public edition: four modules | Passed |
-| English public pages (quizzes, progress, reset) | Passed |
-| Chinese/English language switch links | Passed |
-| Pre-lesson/post-lesson quizzes | Passed; full score 3/3 |
-| Find-the-error interaction | Passed |
-| Learning progress / reset progress | Passed |
-| Campus edition: first-time password setup | Passed |
-| Campus edition: login / create class | Passed |
-| Campus edition: Chinese and English interfaces | Passed |
-| Student joins class / submits quiz | Passed |
-| Teacher dashboard: scores and per-question options | Passed |
-| Export scores / answer-details CSV | Passed |
-| Student pages: no teacher entry | Passed |
-| 320 / 390 / 1440 px widths | No horizontal overflow |
-| GitHub Pages deployment | Successful |
-| Launcher without Node.js (auto-download) | Tested on Linux |
-| Windows / macOS launchers | Syntax and logic checked; real-device testing pending |
-| Classroom test with at least 10 students | Not started |
-| At least 3 improvements | Not started |
+| Item                                               | Status                                                |
+| -------------------------------------------------- | ----------------------------------------------------- |
+| Public edition: four modules                       | Passed                                                |
+| English public pages (quizzes, progress, reset)    | Passed                                                |
+| Chinese/English language switch links              | Passed                                                |
+| Pre-lesson/post-lesson quizzes                     | Passed; full score 3/3                                |
+| Find-the-error interaction                         | Passed                                                |
+| Learning progress / reset progress                 | Passed                                                |
+| Campus edition: first-time password setup          | Passed                                                |
+| Campus edition: login / create class               | Passed                                                |
+| Campus edition: Chinese and English interfaces     | Passed                                                |
+| Student joins class / submits quiz                 | Passed                                                |
+| Teacher dashboard: scores and per-question options | Passed                                                |
+| Export scores / answer-details CSV                 | Passed                                                |
+| Student pages: no teacher entry                    | Passed                                                |
+| 320 / 390 / 1440 px widths                         | No horizontal overflow                                |
+| GitHub Pages deployment                            | Successful                                            |
+| Launcher without Node.js (auto-download)           | Tested on Linux                                       |
+| Windows / macOS launchers                          | Syntax and logic checked; real-device testing pending |
+| Classroom test with at least 10 students           | Not started                                           |
+| At least 3 improvements                            | Not started                                           |
 
 ## 10. Documentation
 
-| Document | Purpose |
-|---|---|
-| [Project documentation index](docs/README.md) | Index of all working documents |
-| [Content outline](docs/content-outline.md) | Stories, explanations, interactions, and quiz design for the four modules |
-| [Module template](docs/module-template.md) | Page skeleton, quiz questions, multiple-choice and find-the-error interactions |
-| [Classroom testing plan](docs/testing-plan.md) | Test process, anonymous records, feedback channels, and privacy requirements |
-| [Collaborator review checklist](docs/review-checklist.md) | Content, tone, privacy, technical, and accessibility checks |
-| [Design system](docs/design-system.md) | Colors, typography, components, and tone of voice |
-| [Feedback records](docs/feedback/README.md) | Templates and principles for anonymous feedback |
-| [Changelog](docs/changelog.md) | What was changed after each round of feedback |
+| Document                                                  | Purpose                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Project documentation index](docs/README.md)             | Index of all working documents                                                 |
+| [Content outline](docs/content-outline.md)                | Stories, explanations, interactions, and quiz design for the four modules      |
+| [Module template](docs/module-template.md)                | Page skeleton, quiz questions, multiple-choice and find-the-error interactions |
+| [Classroom testing plan](docs/testing-plan.md)            | Test process, anonymous records, feedback channels, and privacy requirements   |
+| [Collaborator review checklist](docs/review-checklist.md) | Content, tone, privacy, technical, and accessibility checks                    |
+| [Design system](docs/design-system.md)                    | Colors, typography, components, and tone of voice                              |
+| [Feedback records](docs/feedback/README.md)               | Templates and principles for anonymous feedback                                |
+| [Changelog](docs/changelog.md)                            | What was changed after each round of feedback                                  |
 
 > The linked working documents and the campus edition guide are currently written in Chinese.
 
@@ -377,7 +375,6 @@ Self-test results as of 2026-12-13:
 5. Open a Pull Request and ask another member to review it before merging.
 
 6. Do not commit:
-
    - `school/data/school-data.json`
    - `school/launcher/runtime/`
    - Any student names, photos, original homework, or raw classroom data
@@ -387,22 +384,22 @@ Self-test results as of 2026-12-13:
 <details>
 <summary>Expand to view</summary>
 
-| Week | Task | Deliverable |
-|---|---|---|
-| 1–2 | Research existing AI literacy resources; define outlines for the four modules | Module outline document |
-| 3–4 | Learn HTML, CSS, and JS; sketch the website | Sketch, homepage framework |
-| 5 | Complete Module 1 | Module 1 page |
-| 6 | Complete Module 2 | Module 2 page |
-| 7 | Complete Module 3 | Module 3 page |
-| 8 | Complete Module 4 | Module 4 page |
-| 9 | Launch GitHub Pages; ask teachers to try it; prepare the parent notice and questionnaire | Accessible website link |
-| 10 | Classroom test (at least 10 students) | Quiz data + feedback questionnaire |
-| 11–12 | Make at least 3 improvements based on feedback | `docs/changelog.md` |
-| 13 | Wrap up, organize data, and write the project reflection | Final website + summary |
+| Week  | Task                                                                                     | Deliverable                        |
+| ----- | ---------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1–2   | Research existing AI literacy resources; define outlines for the four modules            | Module outline document            |
+| 3–4   | Learn HTML, CSS, and JS; sketch the website                                              | Sketch, homepage framework         |
+| 5     | Complete Module 1                                                                        | Module 1 page                      |
+| 6     | Complete Module 2                                                                        | Module 2 page                      |
+| 7     | Complete Module 3                                                                        | Module 3 page                      |
+| 8     | Complete Module 4                                                                        | Module 4 page                      |
+| 9     | Launch GitHub Pages; ask teachers to try it; prepare the parent notice and questionnaire | Accessible website link            |
+| 10    | Classroom test (at least 10 students)                                                    | Quiz data + feedback questionnaire |
+| 11–12 | Make at least 3 improvements based on feedback                                           | `docs/changelog.md`                |
+| 13    | Wrap up, organize data, and write the project reflection                                 | Final website + summary            |
 
 </details>
 
 ---
 
-**Project name**: `ai-using-guidance` · **Course name**: AI 小课堂 (AI Classroom)  
+**Project name**: `ai-using-guidance` · **Course name**: AI 小课堂 (AI Classroom)
 **Primary contact**: butelebao7@gmail.com · **Backup contact**: khankhulun@gmail.com
