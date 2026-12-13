@@ -549,14 +549,6 @@
     });
   }
 
-  function initPrintButtons() {
-    document.querySelectorAll("[data-print]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        window.print();
-      });
-    });
-  }
-
   function setYear() {
     document.querySelectorAll("[data-year]").forEach(function (node) {
       node.textContent = String(new Date().getFullYear());
@@ -576,7 +568,6 @@
     initErrorHunts();
     initQuizzes();
     initResetButton();
-    initPrintButtons();
     renderProgress();
     setYear();
   }
