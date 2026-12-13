@@ -26,15 +26,15 @@
 - 公开静态版：已完成，位于 `web/`
 - 校园版：已完成，位于 `school/`
 - 启动器：Windows / macOS / Linux 脚本已就绪
-- 反馈渠道：公开 GitHub Issue + 两个项目邮箱（邮箱地址待填写）
+- 反馈渠道：公开 GitHub Issue + 项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`）
 - 课堂测试：尚未开始
 - GitHub Pages：尚未启用
 
 ## 反馈渠道
 
 - **GitHub Issue**：适合内容建议、错别字、页面 bug。Issue 是公开的，不要写学生或学校信息。
-- **项目邮箱 1**：课堂测试汇总、老师观察记录。
-- **项目邮箱 2**：家长反馈、合作沟通。
+- **项目邮箱 1（主要）**：`butelebao7@gmail.com`，课堂测试汇总、老师观察记录。
+- **项目邮箱 2（备用）**：`khankhulun@gmail.com`，家长反馈、合作沟通。
 - **校园版老师后台**：直接查看匿名编号的答题记录，不经过邮箱。
 
-邮箱占位在 `web/teachers.html`，确定后替换成真实的 `mailto:` 链接。
+邮箱链接位于 `web/teachers.html` 的“反馈方式”部分。

@@ -78,7 +78,7 @@
 | 托管 | GitHub Pages | 免费，直接从这个仓库发布 |
 | 后端 / 数据库 | 无 | 不收集数据，无需服务器 |
 | 进度保存 | 浏览器本地存储（localStorage） | 数据只留在使用者自己的设备上 |
-| 反馈渠道 | GitHub Issues + 两个项目邮箱 | 公开建议可追踪；敏感数据走邮箱 |
+| 反馈渠道 | GitHub Issues + 项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`） | 公开建议可追踪；敏感数据走邮箱 |
 
 ### 7.2 校园版 `school/`
 
@@ -162,7 +162,7 @@ ai-using-guidance/
 4. 本地预览公开版：直接用浏览器打开 `web/index.html`，或运行 `python3 -m http.server 8000` 后访问 `http://localhost:8000/web/`
 5. 本地运行校园版：运行 `school/launcher/start-linux.sh`、`start-macos.command` 或 `start-windows.bat`
 6. 修改模块内容后，运行 `node school/tools/sync-content.mjs` 同步到校园版
-7. 反馈渠道：非敏感建议走 GitHub Issue；课堂汇总和家长沟通走项目邮箱（地址见老师 / 家长页）
+7. 反馈渠道：非敏感建议走 GitHub Issue；课堂汇总和家长沟通走项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`）
 
 ## 11. 当前进度
 
@@ -174,7 +174,7 @@ ai-using-guidance/
 - [x] 完成模块 1–4
 - [x] 完成公开静态版 `web/`
 - [x] 完成校园版 `school/`（后端、老师后台、启动器）
-- [ ] 填写两个项目邮箱
+- [x] 填写两个项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`）
 - [ ] 合作者 review
 - [ ] 上线 GitHub Pages
 - [ ] 课堂测试（≥ 10 名学生）

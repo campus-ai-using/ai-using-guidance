@@ -106,7 +106,9 @@
 
 - Issue 地址：`https://github.com/campus-ai-using/ai-using-guidance/issues/new`
 - 仓库已包含 `.github/ISSUE_TEMPLATE/feedback.md`，会自动提醒填写者不要包含学生信息。
-- 两个项目邮箱在 `web/teachers.html` 中预留了位置，确定后替换成真实的 `mailto:` 链接。
+- 项目邮箱 1（主要）：`butelebao7@gmail.com`
+- 项目邮箱 2（备用）：`khankhulun@gmail.com`
+- 邮箱链接位于 `web/teachers.html` 的“反馈方式”部分。
 
 ## 8. 怎么分析
 

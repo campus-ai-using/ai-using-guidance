@@ -1505,7 +1505,18 @@ a.teacher-card:hover {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 700;
+  text-decoration: none;
   word-break: break-word;
+}
+
+a.email-slot {
+  color: var(--brand-dark);
+}
+
+a.email-slot:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+  text-decoration: underline;
 }
 
 .timeline {

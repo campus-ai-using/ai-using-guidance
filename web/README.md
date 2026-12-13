@@ -36,7 +36,7 @@ http://localhost:8000/web/
 ## 反馈
 
 - 非敏感建议：GitHub Issue
-- 课堂汇总 / 家长沟通：项目邮箱（地址在 `web/teachers.html` 的“反馈方式”里）
+- 课堂汇总 / 家长沟通：项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`）
 
 ## 需要课堂答题记录？
 
