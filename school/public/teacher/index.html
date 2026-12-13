@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>老师后台 · AI 小课堂校园版</title>
+  <meta name="description" content="AI 小课堂校园版老师后台：首次设置密码或登录，查看课堂答题记录。">
+  <link rel="icon" href="../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/school.css">
+  <script src="../js/teacher-login.js" defer></script>
+</head>
+<body class="school-body" data-page="teacher-login">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI 小课堂校园版首页">
+        <img src="../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI 小课堂
+          <small>校园版 · 老师后台</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">学生入口</a></li>
+          <li><a href="index.html" aria-current="page">老师后台</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container teacher-login-wrap">
+      <section class="teacher-login" aria-labelledby="login-title">
+        <p class="eyebrow">老师后台</p>
+        <h1 id="login-title">正在检查运行状态…</h1>
+        <p id="login-desc">第一次使用需要设置老师密码，之后用密码登录。</p>
+
+        <p class="form-error" id="login-error" hidden></p>
+        <p class="form-success" id="login-success" hidden></p>
+
+        <form id="setup-form" hidden novalidate>
+          <div class="form-field">
+            <label for="setup-password">设置老师密码</label>
+            <input id="setup-password" type="password" autocomplete="new-password"
+              placeholder="至少 6 位" minlength="6" required>
+            <span class="form-help">请记牢这个密码。忘记后需要删除数据文件重新设置。</span>
+          </div>
+          <div class="form-field">
+            <label for="setup-confirm">再输入一次</label>
+            <input id="setup-confirm" type="password" autocomplete="new-password"
+              placeholder="再输入一次密码" minlength="6" required>
+          </div>
+          <button class="btn btn--primary" type="submit" id="setup-submit">设置密码并进入后台</button>
+        </form>
+
+        <form id="login-form" hidden novalidate>
+          <div class="form-field">
+            <label for="login-password">老师密码</label>
+            <input id="login-password" type="password" autocomplete="current-password"
+              placeholder="输入老师密码" required>
+          </div>
+          <button class="btn btn--primary" type="submit" id="login-submit">登录后台</button>
+        </form>
+
+        <p class="teacher-login__foot">
+          学生入口：<a href="../index.html">返回课堂首页</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-bottom">© <span id="year">2026</span> AI 小课堂 · 校园版 · 数据保存在老师电脑上</p>
+    </div>
+  </footer>
+</body>
+</html>

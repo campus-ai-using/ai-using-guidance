@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>课堂数据 · AI 小课堂校园版</title>
+  <meta name="description" content="AI 小课堂校园版老师后台：查看课堂、学生答题记录和导出数据。">
+  <link rel="icon" href="../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/school.css">
+  <script src="../js/teacher-dashboard.js" defer></script>
+</head>
+<body class="school-body" data-page="teacher-dashboard">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI 小课堂校园版首页">
+        <img src="../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI 小课堂
+          <small>校园版 · 老师后台</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">学生入口</a></li>
+          <li><a href="index.html">老师后台</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container teacher-shell">
+      <div class="teacher-topbar">
+        <div>
+          <p class="eyebrow">老师后台</p>
+          <h1>课堂数据</h1>
+        </div>
+        <div class="teacher-topbar__actions">
+          <button class="btn btn--ghost btn--small" type="button" data-refresh>刷新</button>
+          <button class="btn btn--ghost btn--small" type="button" data-logout>退出登录</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <aside class="panel">
+          <div class="toolbar">
+            <h2>课堂列表</h2>
+            <span class="toolbar__spacer"></span>
+            <button class="btn btn--primary btn--small" type="button" data-new-session>新建课堂</button>
+          </div>
+          <p class="form-help">每个课堂会生成一个课堂码和一组匿名编号。</p>
+          <ul class="session-list" data-session-list></ul>
+          <p class="loading" data-session-empty>正在读取课堂…</p>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="empty-state" data-empty>请从左边选择一个课堂，或新建一个课堂。</div>
+
+          <section class="panel" data-session-panel hidden aria-labelledby="session-title">
+            <div class="toolbar">
+              <h2 id="session-title" data-session-name>课堂</h2>
+              <span class="toolbar__spacer"></span>
+              <button class="btn btn--ghost btn--small" type="button" data-export-scores>导出成绩 CSV</button>
+              <button class="btn btn--ghost btn--small" type="button" data-export-attempts>导出答题明细 CSV</button>
+            </div>
+
+            <ul class="session-summary">
+              <li>课堂码：<strong data-session-code>—</strong></li>
+              <li>学生：<strong data-summary-students>—</strong></li>
+              <li>已加入：<strong data-summary-joined>—</strong></li>
+              <li>答题次数：<strong data-summary-attempts>—</strong></li>
+              <li>最近活动：<strong data-summary-last>—</strong></li>
+            </ul>
+
+            <div class="join-box">
+              <span>学生入口</span>
+              <span class="join-box__url" data-join-url>—</span>
+              <button class="btn btn--ghost btn--small" type="button" data-copy-url>复制入口网址</button>
+            </div>
+            <p class="form-help" data-network-hint>学生需要和老师电脑在同一个 Wi-Fi。</p>
+
+            <h3>匿名编号（绿色表示已加入）</h3>
+            <ul class="code-grid" data-code-grid></ul>
+
+            <div class="toolbar" style="margin-top: 1.2rem;">
+              <h3 style="margin: 0;">学生答题记录</h3>
+              <span class="toolbar__spacer"></span>
+              <span class="form-help" data-last-refresh>—</span>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 0.6rem;">
+              <table>
+                <caption class="sr-only">学生答题记录</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">编号</th>
+                    <th scope="col">加入</th>
+                    <th scope="col">模块 1<br>课前</th>
+                    <th scope="col">模块 1<br>课后</th>
+                    <th scope="col">模块 2<br>课前</th>
+                    <th scope="col">模块 2<br>课后</th>
+                    <th scope="col">模块 3<br>课前</th>
+                    <th scope="col">模块 3<br>课后</th>
+                    <th scope="col">模块 4<br>课前</th>
+                    <th scope="col">模块 4<br>课后</th>
+                    <th scope="col">最近活动</th>
+                    <th scope="col">详情</th>
+                  </tr>
+                </thead>
+                <tbody data-student-rows></tbody>
+              </table>
+            </div>
+
+            <p class="table-note">
+              只显示每个模块最近一次课前 / 课后成绩。点“详情”可以看每道题选了什么。
+            </p>
+
+            <div class="detail-panel" data-detail hidden>
+              <h3 data-detail-title>学生详情</h3>
+              <p class="form-help" data-detail-meta></p>
+              <ul class="attempt-list" data-detail-attempts></ul>
+              <button class="btn btn--ghost btn--small" type="button" data-close-detail>关闭详情</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="new-session-dialog" aria-labelledby="new-session-title">
+    <form method="dialog" id="new-session-form">
+      <h2 id="new-session-title">新建课堂</h2>
+      <p class="form-help">名称可以写班级或课程，例如“四年级 1 班”。</p>
+      <p class="form-error" id="new-session-error" hidden></p>
+
+      <div class="form-field">
+        <label for="session-name">课堂名称</label>
+        <input id="session-name" name="name" type="text" maxlength="60" required
+          placeholder="例如：四年级 1 班">
+      </div>
+
+      <div class="form-field">
+        <label for="session-count">匿名编号数量</label>
+        <input id="session-count" name="studentCount" type="number" min="1" max="100" value="30" required>
+        <span class="form-help">系统会生成 01–30 这样的编号，打印或写在黑板上发给学生。</span>
+      </div>
+
+      <div class="join-card__actions">
+        <button class="btn btn--primary" type="submit" value="create" id="create-session-submit">创建课堂</button>
+        <button class="btn btn--ghost" type="button" value="cancel" data-close-dialog>取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-bottom">© <span id="year">2026</span> AI 小课堂 · 校园版 · 数据保存在老师电脑上</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>模块 2 · 批判思考 · AI 小课堂</title>
+  <meta name="description" content="AI 也会说错话。用“找错误”游戏，练习判断 AI 说得对不对。AI 小课堂模块 2。">
+  <link rel="icon" href="../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-page="module" data-module="2">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI 小课堂首页">
+        <img src="../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI 小课堂
+          <small>和 AI 做朋友，也做它的教练</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#modules">四个模块</a></li>
+          <li><a href="../index.html#progress">我的进度</a></li>
+          <li><a href="../teachers.html">老师 / 家长</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#modules">四个模块</a></li>
+          <li aria-current="page">模块 2 · 批判思考</li>
+        </ol>
+      </nav>
+
+      <header class="module-hero module-hero--2">
+        <div class="module-hero__top">
+          <p class="eyebrow">模块 2 · Critical 批判思考</p>
+          <span class="status-badge" data-module-status>未开始</span>
+        </div>
+        <h1>AI 也会说错话，你能发现吗？</h1>
+        <p class="lede">AI 回答得很自信，不代表它一定正确。这个模块会用“找错误”游戏，练习核对和判断。</p>
+        <div class="module-meta">
+          <span class="meta-pill">约 6–8 分钟</span>
+          <span class="meta-pill">3 个找错误游戏</span>
+          <span class="meta-pill">课前 + 课后各 3 题</span>
+        </div>
+      </header>
+
+      <div class="module-layout">
+        <aside class="module-sidebar" aria-label="本模块步骤">
+          <h2>本模块步骤</h2>
+          <ol>
+            <li><a href="#story">场景：小豆的动物小报</a></li>
+            <li><a href="#explain">讲解：AI 为什么会说错</a></li>
+            <li><a href="#practice">互动：找错误</a></li>
+            <li><a href="#quiz">小测验</a></li>
+            <li><a href="#remember">一句话记住</a></li>
+          </ol>
+        </aside>
+
+        <div class="module-content">
+          <!-- 课前小测 -->
+          <details class="pre-quiz">
+            <summary>课前小测：先试试看（老师可打开）</summary>
+            <p class="muted">
+              不用紧张，答错也没关系。上完课再来做一次，看看自己有没有进步。
+            </p>
+
+            <div class="quiz" data-quiz data-module="2" data-stage="pre">
+              <fieldset class="quiz__question" data-question data-answer="b"
+                data-feedback-correct="对，自信不等于正确。AI 也可能把错误的话说得很顺。"
+                data-feedback-incorrect="再想想：AI 的语气很自信，但它仍然可能说错。">
+                <legend><span class="quiz__num" aria-hidden="true">1</span>AI 回答得很自信，说明它一定正确吗？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-pre-q1" value="a"><span>一定正确</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q1" value="b"><span>不一定正确</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q1" value="c"><span>字数越多越正确</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="b"
+                data-feedback-correct="对，先查课本、问老师或找可靠资料，再决定要不要用。"
+                data-feedback-incorrect="直接相信或先抄下来，都可能把错误带走。先核对更稳妥。">
+                <legend><span class="quiz__num" aria-hidden="true">2</span>发现 AI 说的和课本不一样，先做什么？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-pre-q2" value="a"><span>相信 AI</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q2" value="b"><span>查课本或问老师</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q2" value="c"><span>先抄下来再说</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，看看 AI 有没有给出理由或来源，能帮我们判断它是不是在编。"
+                data-feedback-incorrect="头像和速度不能说明内容对不对。更值得看的是理由和来源。">
+                <legend><span class="quiz__num" aria-hidden="true">3</span>下面哪个做法能帮助核对？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-pre-q3" value="a"><span>看 AI 有没有给出理由或来源</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q3" value="b"><span>看 AI 的头像好不好看</span></label>
+                  <label class="option"><input type="radio" name="m2-pre-q3" value="c"><span>看回答得快不快</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <div class="quiz__actions">
+                <button class="btn btn--primary" type="button" data-quiz-submit>看看我答对几题</button>
+                <button class="btn btn--ghost" type="button" data-quiz-reset hidden>再试一次</button>
+              </div>
+              <p class="quiz__result" data-quiz-result role="status" aria-live="polite"></p>
+            </div>
+          </details>
+
+          <!-- 场景 -->
+          <section class="lesson-section" id="story">
+            <p class="lesson-section__label">01 · 场景</p>
+            <h2>小豆的动物小报</h2>
+
+            <div class="story">
+              <img class="story__avatar" src="../images/mascot.svg" alt="" width="88" height="88">
+              <div class="story__bubble">
+                <p>小豆要做一个“动物小报”，她问 AI：</p>
+                <p class="story__quote">“帮我写一段关于企鹅和北极熊的介绍。”</p>
+                <p>AI 很快回答：</p>
+                <p class="story__quote">“企鹅和北极熊都生活在北极。它们都是很会游泳的动物……”</p>
+              </div>
+            </div>
+
+            <p>小豆差点直接抄下来。小问赶紧说：</p>
+
+            <div class="story">
+              <img class="story__avatar" src="../images/mascot.svg" alt="" width="88" height="88">
+              <div class="story__bubble story__bubble--alt">
+                <p class="story__quote">“等一下，企鹅真的住在北极吗？”</p>
+                <p>小豆去查了课本，发现企鹅主要生活在南半球。AI 把两种动物放到一起了。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 讲解 -->
+          <section class="lesson-section" id="explain">
+            <p class="lesson-section__label">02 · 讲解</p>
+            <h2>AI 为什么会说错？</h2>
+            <p>
+              AI 不是一个什么都查过的“资料库”，它更像一个很会接话的同学：根据前面的词，猜下一个词。
+              所以它有时会把话说得很顺，却是错的。这不是说 AI 不能用，而是说重要的事情要多核对一次。
+            </p>
+
+            <div class="formula">
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">1</span>
+                <h3>和课本对一对</h3>
+                <p>课本、老师讲过的内容，是不是也这样说？</p>
+              </div>
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">2</span>
+                <h3>找别的资料</h3>
+                <p>有没有另一个可靠的地方，也给出同样的说法？</p>
+              </div>
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">3</span>
+                <h3>看理由和来源</h3>
+                <p>AI 有没有说“为什么”，还是只在很自信地下结论？</p>
+              </div>
+            </div>
+
+            <p>记住：发现错误不是“找茬”，而是在保护自己不被错误信息带走。</p>
+          </section>
+
+          <!-- 互动 -->
+          <section class="lesson-section" id="practice">
+            <p class="lesson-section__label">03 · 互动练习</p>
+            <h2>找错误：AI 哪一句说错了？</h2>
+            <p>下面每段 AI 回答里，都藏着一个错误。点一下你认为有问题的那一句。</p>
+
+            <div class="error-hunt" data-error-hunt>
+              <p class="error-hunt__hint muted">第一段：点一下有错误的那一句。</p>
+              <div class="ai-answer">
+                <p class="ai-answer__label">AI 的回答 1</p>
+                <p class="error-hunt__text">
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，企鹅确实很会游泳。">企鹅是很会游泳的动物。</button>
+                  <button class="error-line" type="button" data-error="true" data-feedback="找到了！企鹅主要生活在南半球，北极没有野生企鹅。北极熊才住在北极。">企鹅和北极熊都生活在北极。</button>
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，北极熊也是游泳高手。">北极熊也是游泳高手。</button>
+                </p>
+              </div>
+              <p class="choice__feedback" data-error-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="error-hunt" data-error-hunt>
+              <p class="error-hunt__hint muted">第二段：点一下有错误的那一句。</p>
+              <div class="ai-answer">
+                <p class="ai-answer__label">AI 的回答 2</p>
+                <p class="error-hunt__text">
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，地球确实有海洋、陆地和空气。">地球有海洋、陆地和空气。</button>
+                  <button class="error-line" type="button" data-error="true" data-feedback="找到了！木星才是太阳系里最大的行星。地球只是我们居住的星球。">地球是太阳系里最大的行星。</button>
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，太阳是一颗恒星。">太阳是一颗恒星。</button>
+                </p>
+              </div>
+              <p class="choice__feedback" data-error-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="error-hunt" data-error-hunt>
+              <p class="error-hunt__hint muted">第三段：点一下有错误的那一句。</p>
+              <div class="ai-answer">
+                <p class="ai-answer__label">AI 的回答 3</p>
+                <p class="error-hunt__text">
+                  <button class="error-line" type="button" data-error="true" data-feedback="找到了！蝙蝠是哺乳动物，不是鸟类。它会飞，但和鸟不是一类。">蝙蝠是鸟类。</button>
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，蝙蝠确实能在夜里飞。">蝙蝠能在夜里飞。</button>
+                  <button class="error-line" type="button" data-error="false" data-feedback="这句没问题，蝙蝠靠回声定位找食物。">蝙蝠靠回声定位找食物。</button>
+                </p>
+              </div>
+              <p class="choice__feedback" data-error-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="choice" data-choice style="margin-top: 1.5rem;">
+              <h3>发现 AI 说错时，接下来怎么做最好？</h3>
+              <div class="choice__options">
+                <button class="choice-card" type="button" data-correct="false"
+                  data-feedback="抄进去会把错误也带走。小报看起来完成了，但知识是错的。">
+                  <span class="choice-card__label">做法 A</span>
+                  <span class="choice-card__text">直接把 AI 的回答抄进小报。</span>
+                </button>
+                <button class="choice-card" type="button" data-correct="true"
+                  data-feedback="对，先核对再使用。AI 可以帮你找思路，但事实要自己确认。">
+                  <span class="choice-card__label">做法 B</span>
+                  <span class="choice-card__text">先查课本或问老师，再决定怎么用。</span>
+                </button>
+                <button class="choice-card" type="button" data-correct="false"
+                  data-feedback="AI 不会像人一样“认错”。与其争论，不如去查可靠资料。">
+                  <span class="choice-card__label">做法 C</span>
+                  <span class="choice-card__text">和 AI 争半天，非要它认错。</span>
+                </button>
+              </div>
+              <p class="choice__feedback" data-choice-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+          </section>
+
+          <!-- 课后小测 -->
+          <section class="lesson-section" id="quiz">
+            <p class="lesson-section__label">04 · 小测验</p>
+            <h2>学完了，再试一次</h2>
+            <p>3 道题，选出你觉得最合适的答案。答错也没关系，我们会解释。完成课后小测后，这个模块会记为“已完成”。</p>
+
+            <div class="quiz" data-quiz data-module="2" data-stage="post" data-complete-on-submit="true">
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，企鹅主要生活在南半球，北极没有野生企鹅。"
+                data-feedback-incorrect="再想想：企鹅主要生活在南半球，北极熊才住在北极。">
+                <legend><span class="quiz__num" aria-hidden="true">1</span>“企鹅和北极熊都生活在北极”这句话哪里不对？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-post-q1" value="a"><span>企鹅主要生活在南半球</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q1" value="b"><span>北极熊不会游泳</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q1" value="c"><span>企鹅不会走路</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，查资料确认。木星才是太阳系里最大的行星。"
+                data-feedback-incorrect="直接相信或抄进作业，会把错误带走。先查资料确认。">
+                <legend><span class="quiz__num" aria-hidden="true">2</span>AI 说“地球是太阳系最大的行星”，你应该？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-post-q2" value="a"><span>查资料确认，木星更大</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q2" value="b"><span>直接相信</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q2" value="c"><span>抄进作业</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，AI 在预测语言，可能编出很像真的内容，所以需要核对。"
+                data-feedback-incorrect="AI 不是故意骗人，也不是没电了。它是在预测语言，可能编出错误内容。">
+                <legend><span class="quiz__num" aria-hidden="true">3</span>为什么 AI 会说出错误信息？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m2-post-q3" value="a"><span>它在预测语言，可能编出很像真的内容</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q3" value="b"><span>它故意想骗人</span></label>
+                  <label class="option"><input type="radio" name="m2-post-q3" value="c"><span>它没有电了</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <div class="quiz__actions">
+                <button class="btn btn--primary" type="button" data-quiz-submit>看看我答对几题</button>
+                <button class="btn btn--ghost" type="button" data-quiz-reset hidden>再试一次</button>
+              </div>
+              <p class="quiz__result" data-quiz-result role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <!-- 口诀 -->
+          <section class="lesson-section" id="remember">
+            <p class="lesson-section__label">05 · 一句话记住</p>
+            <div class="takeaway">
+              <span class="takeaway__star" aria-hidden="true">★</span>
+              <p>AI 说得再顺，也要多问一句：真的吗？</p>
+            </div>
+          </section>
+
+          <nav class="module-pager" aria-label="模块导航">
+            <a class="pager-link" href="1-effective.html">
+              <span aria-hidden="true">←</span>
+              <span><small>上一个模块</small>1 · 有效使用</span>
+            </a>
+            <a class="pager-link pager-link--next" href="3-responsible.html">
+              <span><small>下一个模块</small>3 · 负责任</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>AI 小课堂</h2>
+          <p>AI 小课堂是一个免费的 AI 素养学习网站，帮助小学生有效、批判、负责任地使用 AI，并保持独立思考。</p>
+        </div>
+        <div>
+          <h3>学习</h3>
+          <ul>
+            <li><a href="1-effective.html">模块 1 · 有效使用</a></li>
+            <li><a href="2-critical.html">模块 2 · 批判思考</a></li>
+            <li><a href="3-responsible.html">模块 3 · 负责任</a></li>
+            <li><a href="4-independent.html">模块 4 · 独立思考</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="../teachers.html">老师 / 家长页面</a></li>
+            <li><a href="../teachers.html#feedback">反馈方式</a></li>
+            <li><a href="https://github.com/campus-ai-using/ai-using-guidance">GitHub 项目</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year>2026</span> AI 小课堂 · 网站本身不收集个人信息 · 不连接真实 AI</p>
+    </div>
+  </footer>
+</body>
+</html>

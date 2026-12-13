@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>项目文档 · ai-using-guidance</title>
+  <meta name="description" content="ai-using-guidance 的项目文档：内容大纲、模块模板、课堂测试方案、设计规范和改进记录。">
+  <link rel="icon" href="../web/images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../web/css/style.css">
+  <script src="../web/js/main.js" defer></script>
+</head>
+<body data-page="docs">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../web/index.html" aria-label="ai-using-guidance 首页">
+        <img src="../web/images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          ai-using-guidance
+          <small>AI 小课堂 · 和 AI 做朋友，也做它的教练</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../web/index.html">首页</a></li>
+          <li><a href="../web/index.html#modules">四个模块</a></li>
+          <li><a href="../web/index.html#progress">我的进度</a></li>
+          <li><a href="../web/teachers.html">老师 / 家长</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <ol>
+          <li><a href="../web/index.html">首页</a></li>
+          <li aria-current="page">项目文档</li>
+        </ol>
+      </nav>
+
+      <header class="module-hero module-hero--1">
+        <p class="eyebrow">给项目成员</p>
+        <h1>项目文档</h1>
+        <p class="lede">项目分成两个子项目：公开静态版和校园版。内容大纲、页面模板、课堂测试和设计规范都放在这里。</p>
+        <div class="module-meta">
+          <span class="meta-pill">公开静态版</span>
+          <span class="meta-pill">校园版</span>
+          <span class="meta-pill">课堂测试</span>
+        </div>
+      </header>
+
+      <section class="section section--tight">
+        <div class="teacher-grid">
+          <a class="teacher-card" href="../web/index.html">
+            <span class="teacher-card__tag">公开版</span>
+            <h3>AI 小课堂 · 静态版</h3>
+            <p>部署到 GitHub Pages，打开就能用，不收集学生数据。</p>
+          </a>
+          <a class="teacher-card" href="../school/README.md">
+            <span class="teacher-card__tag">校园版</span>
+            <h3>AI 小课堂 · 校园版</h3>
+            <p>老师电脑运行 Node.js 服务，局域网内学生答题，老师后台查看记录。</p>
+          </a>
+          <a class="teacher-card" href="content-outline.md">
+            <span class="teacher-card__tag">内容</span>
+            <h3>四个模块内容大纲</h3>
+            <p>每个模块的故事、讲解、互动、测验和口诀设计，以及内容检查清单。</p>
+          </a>
+          <a class="teacher-card" href="module-template.md">
+            <span class="teacher-card__tag">开发</span>
+            <h3>模块制作模板</h3>
+            <p>页面骨架、测验题、选择题互动的 HTML 写法，以及完成前检查清单。</p>
+          </a>
+          <a class="teacher-card" href="testing-plan.md">
+            <span class="teacher-card__tag">测试</span>
+            <h3>课堂测试方案</h3>
+            <p>至少 10 名学生的测试流程、匿名记录方式、隐私要求和结果分析。</p>
+          </a>
+          <a class="teacher-card" href="design-system.md">
+            <span class="teacher-card__tag">设计</span>
+            <h3>设计规范</h3>
+            <p>颜色、字号、组件、角色和文案语气，保证四个模块看起来是一套。</p>
+          </a>
+          <a class="teacher-card" href="review-checklist.md">
+            <span class="teacher-card__tag">Review</span>
+            <h3>合作者 Review 清单</h3>
+            <p>内容准确性、语气、隐私、技术和无障碍的逐项检查。</p>
+          </a>
+          <a class="teacher-card" href="feedback/README.md">
+            <span class="teacher-card__tag">反馈</span>
+            <h3>反馈记录</h3>
+            <p>匿名反馈的文件命名、记录模板和整理原则。</p>
+          </a>
+          <a class="teacher-card" href="changelog.md" id="changelog">
+            <span class="teacher-card__tag">改进</span>
+            <h3>改进记录</h3>
+            <p>每次根据测试反馈做了什么修改，目标至少 3 项。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="privacy-card">
+          <div class="privacy-card__icon" aria-hidden="true">📌</div>
+          <div>
+            <h2>当前进度</h2>
+            <ul class="check-list">
+              <li>公开静态版：已完成，位于 <code>web/</code>，可部署到 GitHub Pages。</li>
+              <li>校园版：已完成，位于 <code>school/</code>，包含 Node.js 后端、老师后台和启动器。</li>
+              <li>模块 1–4 均已完成，包含故事、互动和课前 / 课后小测。</li>
+              <li>反馈渠道：公开 GitHub Issue + 两个项目邮箱（邮箱地址待填写）。</li>
+              <li>下一步：按 <a href="review-checklist.md">Review 清单</a> 请合作者看一遍，然后部署和课堂测试。</li>
+              <li>课堂测试与改进记录尚未开始。</li>
+            </ul>
+            <p class="muted" style="margin-top: 0.8rem; margin-bottom: 0;">
+              提示：直接打开 .md 文件时，浏览器可能显示纯文本；在 GitHub 仓库中查看会自动排版。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="module-pager" aria-label="页面导航">
+        <a class="pager-link" href="../web/index.html">
+          <span aria-hidden="true">←</span>
+          <span><small>返回</small>首页</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../web/teachers.html">
+          <span><small>给老师</small>老师 / 家长页面</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>ai-using-guidance</h2>
+          <p>AI 小课堂是一个免费的 AI 素养学习网站，帮助小学生有效、批判、负责任地使用 AI，并保持独立思考。</p>
+        </div>
+        <div>
+          <h3>学习</h3>
+          <ul>
+            <li><a href="../web/modules/1-effective.html">模块 1 · 有效使用</a></li>
+            <li><a href="../web/modules/2-critical.html">模块 2 · 批判思考</a></li>
+            <li><a href="../web/modules/3-responsible.html">模块 3 · 负责任</a></li>
+            <li><a href="../web/modules/4-independent.html">模块 4 · 独立思考</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="../web/teachers.html">老师 / 家长页面</a></li>
+            <li><a href="index.html">项目文档</a></li>
+            <li><a href="changelog.md">改进记录</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year>2026</span> ai-using-guidance · 网站本身不收集个人信息 · 不连接真实 AI</p>
+    </div>
+  </footer>
+</body>
+</html>

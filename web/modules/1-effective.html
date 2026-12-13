@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>模块 1 · 有效使用 · AI 小课堂</title>
+  <meta name="description" content="学会把问题说清楚：做什么、给谁看、要多长。AI 小课堂模块 1。">
+  <link rel="icon" href="../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-page="module" data-module="1">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI 小课堂首页">
+        <img src="../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI 小课堂
+          <small>和 AI 做朋友，也做它的教练</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#modules">四个模块</a></li>
+          <li><a href="../index.html#progress">我的进度</a></li>
+          <li><a href="../teachers.html">老师 / 家长</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../index.html#modules">四个模块</a></li>
+          <li aria-current="page">模块 1 · 有效使用</li>
+        </ol>
+      </nav>
+
+      <header class="module-hero module-hero--1">
+        <div class="module-hero__top">
+          <p class="eyebrow">模块 1 · Effective 有效使用</p>
+          <span class="status-badge" data-module-status>未开始</span>
+        </div>
+        <h1>怎么跟 AI 说话，它才听得懂</h1>
+        <p class="lede">AI 不会读心术。你说得越清楚，它越能帮上忙。</p>
+        <div class="module-meta">
+          <span class="meta-pill">约 6–8 分钟</span>
+          <span class="meta-pill">1 个互动练习</span>
+          <span class="meta-pill">课前 + 课后各 3 题</span>
+        </div>
+      </header>
+
+      <div class="module-layout">
+        <aside class="module-sidebar" aria-label="本模块步骤">
+          <h2>本模块步骤</h2>
+          <ol>
+            <li><a href="#story">场景：小豆的演讲</a></li>
+            <li><a href="#explain">讲解：说清三件事</a></li>
+            <li><a href="#practice">互动：比一比</a></li>
+            <li><a href="#quiz">小测验</a></li>
+            <li><a href="#remember">一句话记住</a></li>
+          </ol>
+        </aside>
+
+        <div class="module-content">
+          <!-- 课前小测 -->
+          <details class="pre-quiz">
+            <summary>课前小测：先试试看（老师可打开）</summary>
+            <p class="muted">
+              不用紧张，答错也没关系。上完课再来做一次，看看自己有没有进步。
+            </p>
+
+            <div class="quiz" data-quiz data-module="1" data-stage="pre">
+              <fieldset class="quiz__question" data-question data-answer="b"
+                data-feedback-correct="对！你说了主题、听众和时间，AI 更容易给出有用的内容。"
+                data-feedback-incorrect="再想想：只说“帮我弄个演讲”，AI 不知道给谁听、要讲多久，只能猜。">
+                <legend><span class="quiz__num" aria-hidden="true">1</span>想让 AI 帮你准备班级演讲，下面哪个问法更容易得到有用的回答？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-pre-q1" value="a"><span>“帮我弄个演讲。”</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q1" value="b"><span>“我要给全班同学做 3 分钟关于保护牙齿的演讲，帮我列 3 个重点。”</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q1" value="c"><span>“演讲是什么？”</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，最重要的是让 AI 知道你想要什么结果。"
+                data-feedback-incorrect="穿什么、AI 叫什么，通常不会影响回答的质量。">
+                <legend><span class="quiz__num" aria-hidden="true">2</span>问 AI 问题时，下面哪件事最需要说清楚？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-pre-q2" value="a"><span>你想要什么结果</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q2" value="b"><span>你今天穿什么</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q2" value="c"><span>AI 的名字</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="b"
+                data-feedback-correct="对，直接告诉它“请用 3 句话说明”，比重新问一遍更有效。"
+                data-feedback-incorrect="放弃有点可惜。可以告诉 AI 你想要的长度或形式，再试一次。">
+                <legend><span class="quiz__num" aria-hidden="true">3</span>AI 回答得太长，你可以怎么做？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-pre-q3" value="a"><span>直接放弃</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q3" value="b"><span>告诉它“请用 3 句话说明”</span></label>
+                  <label class="option"><input type="radio" name="m1-pre-q3" value="c"><span>把一模一样的问题再问一遍</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <div class="quiz__actions">
+                <button class="btn btn--primary" type="button" data-quiz-submit>看看我答对几题</button>
+                <button class="btn btn--ghost" type="button" data-quiz-reset hidden>再试一次</button>
+              </div>
+              <p class="quiz__result" data-quiz-result role="status" aria-live="polite"></p>
+            </div>
+          </details>
+
+          <!-- 场景 -->
+          <section class="lesson-section" id="story">
+            <p class="lesson-section__label">01 · 场景</p>
+            <h2>小豆的演讲</h2>
+
+            <div class="story">
+              <img class="story__avatar" src="../images/mascot.svg" alt="" width="88" height="88">
+              <div class="story__bubble">
+                <p>明天轮到我上台讲“保护牙齿”。我有点紧张，就去问 AI：</p>
+                <p class="story__quote">“帮我弄个演讲。”</p>
+                <p>AI 给了我一大段话，又长又难背，根本用不上。</p>
+              </div>
+            </div>
+
+            <p>小豆又试了一次：</p>
+
+            <div class="story">
+              <img class="story__avatar" src="../images/mascot.svg" alt="" width="88" height="88">
+              <div class="story__bubble story__bubble--alt">
+                <p class="story__quote">“我要给全班同学做 3 分钟演讲，主题是保护牙齿。请帮我列 3 个重点，每个重点用一句话说明。”</p>
+                <p>这次，AI 的回答清楚多了！</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 讲解 -->
+          <section class="lesson-section" id="explain">
+            <p class="lesson-section__label">02 · 讲解</p>
+            <h2>说清楚三件事，AI 才听得懂</h2>
+            <p>把 AI 当成一个很聪明、但不知道你在想什么的新同学。问它之前，先告诉它：</p>
+
+            <div class="formula">
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">1</span>
+                <h3>要做什么</h3>
+                <p>列提纲？改句子？还是解释一个词？</p>
+              </div>
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">2</span>
+                <h3>给谁看、要多长</h3>
+                <p>给同学看，还是给老师看？三句话还是三分钟？</p>
+              </div>
+              <div class="formula__item">
+                <span class="formula__num" aria-hidden="true">3</span>
+                <h3>你想要的样子</h3>
+                <p>要例子？要表格？还是要一步一步教？</p>
+              </div>
+            </div>
+
+            <p>如果回答还是太长，可以继续说：“请用 3 句话说明。” AI 不会嫌你麻烦。</p>
+          </section>
+
+          <!-- 互动 -->
+          <section class="lesson-section" id="practice">
+            <p class="lesson-section__label">03 · 互动练习</p>
+            <h2>比一比：哪个问法更清楚？</h2>
+            <p>小豆想请 AI 帮忙准备“一次难忘的旅行”作文。你会选哪个问法？</p>
+
+            <div class="choice" data-choice>
+              <div class="choice__options">
+                <button class="choice-card" type="button" data-correct="false"
+                  data-feedback="这个问法太短啦。AI 不知道你要写多长、给谁看，只能猜。结果可能又长又空。">
+                  <span class="choice-card__label">问法 A</span>
+                  <span class="choice-card__text">“帮我写作文。”</span>
+                </button>
+                <button class="choice-card" type="button" data-correct="true"
+                  data-feedback="清楚！你说了主题、字数，还先要提纲。AI 更容易帮到你，你也能自己接着写。">
+                  <span class="choice-card__label">问法 B</span>
+                  <span class="choice-card__text">“我要写一篇 300 字、关于一次难忘旅行的作文。先帮我列一个提纲。”</span>
+                </button>
+              </div>
+              <p class="choice__feedback" data-choice-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="rewrite">
+              <h3>轮到你了</h3>
+              <label for="rewrite-input">把“帮我复习数学”改得更清楚。你会怎么说？</label>
+              <textarea id="rewrite-input" rows="3" aria-describedby="rewrite-hint"
+                placeholder="例如：我要复习三年级下册的乘法，请出 5 道由易到难的练习题。"></textarea>
+              <details>
+                <summary>看看小问的示例</summary>
+                <p>“我要复习三年级下册的乘法，请先出 3 道简单的题，再出 2 道难一点的题，做完告诉我哪里错了。”</p>
+              </details>
+              <p class="muted" id="rewrite-hint">不用把答案发给任何人，写在这里只有你自己看得见。</p>
+            </div>
+          </section>
+
+          <!-- 课后小测 -->
+          <section class="lesson-section" id="quiz">
+            <p class="lesson-section__label">04 · 小测验</p>
+            <h2>学完了，再试一次</h2>
+            <p>3 道题，选出你觉得最合适的答案。答错也没关系，我们会解释。完成课后小测后，这个模块会记为“已完成”。</p>
+
+            <div class="quiz" data-quiz data-module="1" data-stage="post" data-complete-on-submit="true">
+              <fieldset class="quiz__question" data-question data-answer="b"
+                data-feedback-correct="对！主题、字数、先要提纲，都说清楚了。"
+                data-feedback-incorrect="再看看：要写什么、写多长、先要什么，这些信息越清楚越好。">
+                <legend><span class="quiz__num" aria-hidden="true">1</span>下面哪个提问最清楚？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-post-q1" value="a"><span>“写作文。”</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q1" value="b"><span>“帮我写一篇 300 字、关于一次难忘旅行的作文，先给我提纲。”</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q1" value="c"><span>“作文怎么写啊？”</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="c"
+                data-feedback-correct="对，家庭住址是隐私，不需要告诉 AI。"
+                data-feedback-incorrect="注意：要做什么、给谁看、要多长，都是帮助 AI 理解问题的信息；家庭住址不是。">
+                <legend><span class="quiz__num" aria-hidden="true">2</span>“说清楚三件事”不包括下面哪一件？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-post-q2" value="a"><span>要做什么</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q2" value="b"><span>给谁看、要多长</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q2" value="c"><span>我家住在哪里</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz__question" data-question data-answer="a"
+                data-feedback-correct="对，换个说法、补充信息，通常比重复同一句话更有用。"
+                data-feedback-incorrect="重复同一句话，AI 还是缺少信息。试试补充“给谁看、要多长、想要什么形式”。">
+                <legend><span class="quiz__num" aria-hidden="true">3</span>AI 没听懂时，最好的做法是？</legend>
+                <div class="quiz__options">
+                  <label class="option"><input type="radio" name="m1-post-q3" value="a"><span>换个说法，补充信息再问</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q3" value="b"><span>觉得 AI 很笨，不学了</span></label>
+                  <label class="option"><input type="radio" name="m1-post-q3" value="c"><span>把同样的话再发 10 遍</span></label>
+                </div>
+                <p class="quiz__feedback" data-question-feedback hidden></p>
+              </fieldset>
+
+              <div class="quiz__actions">
+                <button class="btn btn--primary" type="button" data-quiz-submit>看看我答对几题</button>
+                <button class="btn btn--ghost" type="button" data-quiz-reset hidden>再试一次</button>
+              </div>
+              <p class="quiz__result" data-quiz-result role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <!-- 口诀 -->
+          <section class="lesson-section" id="remember">
+            <p class="lesson-section__label">05 · 一句话记住</p>
+            <div class="takeaway">
+              <span class="takeaway__star" aria-hidden="true">★</span>
+              <p>问 AI 前，先说清楚：做什么、给谁看、要多长。</p>
+            </div>
+          </section>
+
+          <nav class="module-pager" aria-label="模块导航">
+            <a class="pager-link" href="../index.html">
+              <span aria-hidden="true">←</span>
+              <span><small>返回</small>首页</span>
+            </a>
+            <a class="pager-link pager-link--next" href="2-critical.html">
+              <span><small>下一个模块</small>2 · 批判思考</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>AI 小课堂</h2>
+          <p>AI 小课堂是一个免费的 AI 素养学习网站，帮助小学生有效、批判、负责任地使用 AI，并保持独立思考。</p>
+        </div>
+        <div>
+          <h3>学习</h3>
+          <ul>
+            <li><a href="1-effective.html">模块 1 · 有效使用</a></li>
+            <li><a href="2-critical.html">模块 2 · 批判思考</a></li>
+            <li><a href="3-responsible.html">模块 3 · 负责任</a></li>
+            <li><a href="4-independent.html">模块 4 · 独立思考</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="../teachers.html">老师 / 家长页面</a></li>
+            <li><a href="../teachers.html#feedback">反馈方式</a></li>
+            <li><a href="https://github.com/campus-ai-using/ai-using-guidance">GitHub 项目</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span data-year>2026</span> AI 小课堂 · 网站本身不收集个人信息 · 不连接真实 AI</p>
+    </div>
+  </footer>
+</body>
+</html>

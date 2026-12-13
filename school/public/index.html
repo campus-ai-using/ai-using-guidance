@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>AI 小课堂 · 校园版</title>
+  <meta name="description" content="AI 小课堂校园版：老师创建课堂，学生用匿名编号加入并完成学习。">
+  <link rel="icon" href="images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/school.css">
+  <script src="js/school-join.js" defer></script>
+</head>
+<body class="school-body" data-page="school-home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AI 小课堂校园版首页">
+        <img src="images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI 小课堂
+          <small>校园版 · 和 AI 做朋友，也做它的教练</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html" aria-current="page">课堂首页</a></li>
+          <li><a href="modules/1-effective.html">四个模块</a></li>
+          <li><a href="index.html#join">加入课堂</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="school-hero">
+      <div class="container school-hero__grid">
+        <div>
+          <p class="eyebrow">校园版 · 老师电脑局域网使用</p>
+          <h1>欢迎来到<br><span>AI 小课堂</span></h1>
+          <p class="lede">
+            请向老师要一个<strong>课堂码</strong>和你的<strong>匿名编号</strong>。不用填写真实姓名，老师只会看到编号和答题记录。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#join">输入课堂码</a>
+            <a class="btn btn--ghost" href="modules/1-effective.html">先看看模块</a>
+          </div>
+        </div>
+        <div>
+          <img class="school-hero__mascot" src="images/mascot.svg" alt="小问机器人正在挥手" width="280" height="280">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="join">
+      <div class="container">
+        <div class="join-card" id="join-card">
+          <h2>加入课堂</h2>
+          <p>课堂码和匿名编号由老师发给你。如果不知道，请先问老师。</p>
+
+          <p class="form-error" id="join-error" hidden></p>
+          <p class="form-success" id="join-success" hidden></p>
+
+          <div id="joined-panel" hidden>
+            <p>你已经加入课堂：</p>
+            <p><strong id="joined-session">—</strong></p>
+            <p class="form-help">你的匿名编号：<strong id="joined-code">—</strong></p>
+            <div class="join-card__actions">
+              <a class="btn btn--primary" id="continue-link" href="modules/1-effective.html">继续学习</a>
+              <button class="btn btn--ghost" type="button" id="switch-session">换一个课堂</button>
+            </div>
+          </div>
+
+          <form id="join-form" novalidate>
+            <div class="form-field">
+              <label for="session-code">课堂码</label>
+              <input id="session-code" name="sessionCode" type="text" inputmode="text"
+                autocomplete="off" autocapitalize="characters" spellcheck="false"
+                placeholder="例如：K7M2Q9" maxlength="8" required>
+              <span class="form-help">老师会写在黑板上，通常是 6 位字母和数字。</span>
+            </div>
+
+            <div class="form-field">
+              <label for="student-code">匿名编号</label>
+              <input id="student-code" name="studentCode" type="text" inputmode="text"
+                autocomplete="off" spellcheck="false" placeholder="例如：01" maxlength="6" required>
+              <span class="form-help">不要填写真实姓名。编号由老师分配，例如 01、02、03。</span>
+            </div>
+
+            <div class="join-card__actions">
+              <button class="btn btn--primary" type="submit" id="join-submit">进入课堂</button>
+            </div>
+          </form>
+
+          <p class="join-card__meta">
+            课堂数据只保存在老师电脑上，不上传到互联网。换一台设备需要重新输入课堂码。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>AI 小课堂</h2>
+          <p>校园版由老师电脑在局域网内运行。学生不需要注册，也不填写真实姓名。</p>
+        </div>
+        <div>
+          <h3>学习</h3>
+          <ul>
+            <li><a href="modules/1-effective.html">模块 1 · 有效使用</a></li>
+            <li><a href="modules/2-critical.html">模块 2 · 批判思考</a></li>
+            <li><a href="modules/3-responsible.html">模块 3 · 负责任</a></li>
+            <li><a href="modules/4-independent.html">模块 4 · 独立思考</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul>
+            <li><a href="index.html#join">加入课堂</a></li>
+            <li><span class="muted">数据保存在老师电脑上</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="year">2026</span> AI 小课堂 · 校园版 · 数据保存在老师电脑上</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Runtime data (contains classroom records; keep local)
+school/data/*.json
+school/data/*.tmp
+school/data/logs/
+
+# Downloaded runtime
+school/launcher/runtime/
+school/launcher/offline/*.exe
+school/launcher/offline/*.zip
+school/launcher/offline/*.tar.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
