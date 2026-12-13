@@ -1,14 +1,68 @@
-# ai-using-guidance
+<div align="center">
+  <img src="web/images/mascot.svg" width="110" alt="Xiao Wen the robot">
+</div>
 
-[中文](README.md) · [English](README.en.md)
+<h1 align="center">ai-using-guidance</h1>
 
-> Project name: `ai-using-guidance` · Course name: **AI 小课堂 (AI Classroom)**
->
-> A free AI literacy project that helps primary school students learn to use AI effectively, critically and responsibly, while maintaining their own independent thinking.
+<p align="center">
+  <strong>AI 小课堂 (AI Classroom)</strong><br>
+  Free AI literacy for primary school students<br>
+  <em>Be a friend to AI—and its coach.</em>
+</p>
 
-[English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [Chinese site](https://campus-ai-using.github.io/ai-using-guidance/) · [Campus edition guide (Chinese)](school/README.md) · [Open an issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
+<p align="center">
+  <a href="https://campus-ai-using.github.io/ai-using-guidance/en/">English site</a> ·
+  <a href="https://campus-ai-using.github.io/ai-using-guidance/">Chinese site</a> ·
+  <a href="school/README.md">Campus edition (Chinese)</a> ·
+  <a href="https://github.com/campus-ai-using/ai-using-guidance/issues/new">Feedback</a>
+</p>
+
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-active-0f766e?style=flat-square">
+  <img alt="Public site" src="https://img.shields.io/badge/public%20site-live-0f766e?style=flat-square">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-Chinese%20%7C%20English-f59e0b?style=flat-square">
+  <img alt="Campus" src="https://img.shields.io/badge/campus-Node.js-339933?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="Privacy" src="https://img.shields.io/badge/privacy-no%20student%20tracking-126c34?style=flat-square">
+</p>
+
+<p align="center">[中文](README.md) · [English](README.en.md)</p>
 
 ---
+
+## At a Glance
+
+| Item | Details |
+|---|---|
+| **Public edition** | Bilingual static website deployed on GitHub Pages |
+| **Campus edition** | Teacher's computer + LAN, Node.js backend, teacher dashboard |
+| **Four modules** | Effective use · Critical thinking · Responsible use · Independent thinking |
+| **Stack** | Vanilla HTML / CSS / JS · Node.js 18+ · local JSON |
+| **Privacy** | Public edition collects no data; campus edition uses anonymous codes only |
+| **Status** | Public site live; campus edition complete; classroom testing pending |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["web/ Chinese"] --> P["GitHub Pages"]
+    B["web/en/ English"] --> P
+    C["school/ Campus edition"] --> L["Teacher's computer"]
+    L --> T["Teacher dashboard /teacher/"]
+    L --> S["Student pages / and /en/"]
+```
+
+## Quick Links
+
+| I want to… | Go to |
+|---|---|
+| Try it now | [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [Chinese site](https://campus-ai-using.github.io/ai-using-guidance/) |
+| Run it locally | [Quick start](#quick-start) |
+| View the campus edition | [Campus edition guide (Chinese)](school/README.md) |
+| Give feedback | [Feedback and contact](#feedback) |
+
+---
+
+> A free AI literacy project that helps primary school students learn to use AI effectively, critically and responsibly, while maintaining their own independent thinking.
 
 ## 1. Project Overview
 
@@ -56,7 +110,10 @@ The project is split into two independent subprojects that share the same four m
 - Students use **anonymous codes** and do not enter their real names
 - Student pages **do not expose the teacher dashboard**
 - Teachers can view each anonymous code's Module 1–4 pre-lesson/post-lesson scores and selected answer for every question, and export CSV files
+- Chinese and English interfaces: Chinese entry `/`, English entry `/en/`
 - iPad and phone are access devices only; the service must run on a Windows, macOS, or Linux computer
+
+<a id="quick-start"></a>
 
 ## 3. Quick Start
 
@@ -109,6 +166,13 @@ Student entry point (use the local network address shown in the teacher dashboar
 
 ```text
 http://<teacher-computer-LAN-IP>:3210/
+```
+
+English entry points:
+
+```text
+http://<teacher-computer-LAN-IP>:3210/en/
+http://localhost:3210/en/teacher/
 ```
 
 First use:
@@ -177,7 +241,7 @@ ai-using-guidance/
 │   └── README.md
 ├── school/                     # Campus edition
 │   ├── server/                 # Node.js backend
-│   ├── public/                 # Student pages + teacher dashboard
+│   ├── public/                 # Student pages + teacher dashboard (including en/)
 │   ├── launcher/               # Windows/macOS/Linux launchers + offline package docs
 │   ├── tools/sync-content.mjs  # Sync module content from web/
 │   ├── data/                   # Local database (not committed)
@@ -202,6 +266,8 @@ ai-using-guidance/
 - Neither edition connects to a live AI chat; every "AI answer" is a pre-written example
 - GitHub Issues are public; never include student names, schools, photos, or raw classroom data
 - Use the campus teacher dashboard for classroom data, or send aggregated results through the project email
+
+<a id="feedback"></a>
 
 ## 8. Feedback and Contact
 
@@ -228,6 +294,7 @@ Self-test results as of 2026-12-13:
 | Learning progress / reset progress | Passed |
 | Campus edition: first-time password setup | Passed |
 | Campus edition: login / create class | Passed |
+| Campus edition: Chinese and English interfaces | Passed |
 | Student joins class / submits quiz | Passed |
 | Teacher dashboard: scores and per-question options | Passed |
 | Export scores / answer-details CSV | Passed |
@@ -262,7 +329,7 @@ Self-test results as of 2026-12-13:
 - [x] Complete Modules 1–4
 - [x] Complete the public static edition (`web/`)
 - [x] Complete the Chinese and English public editions
-- [x] Complete the campus edition (`school/`: backend, teacher dashboard, launchers)
+- [x] Complete the campus edition (`school/`: backend, teacher dashboard, launchers, Chinese/English UI)
 - [x] Add project contact emails
 - [x] Deploy to GitHub Pages
 - [ ] Collaborator review

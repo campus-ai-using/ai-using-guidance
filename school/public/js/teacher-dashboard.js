@@ -1,6 +1,102 @@
 (function () {
   "use strict";
 
+  var LANG = (document.documentElement.lang || "zh")
+    .toLowerCase()
+    .indexOf("en") === 0
+    ? "en"
+    : "zh";
+  var TEXT = {
+    zh: {
+      loginRequired: "请先登录",
+      requestFailed: "请求失败",
+      noSessions: "还没有课堂。点击“新建课堂”开始。",
+      metaJoined: " · 已加入 ",
+      metaAnswers: " · 答题 ",
+      people: " 人",
+      times: " 次",
+      networkNoLan:
+        "没有找到局域网地址。请检查老师电脑是否连接 Wi-Fi 或网线。",
+      networkHint: "学生需要和老师电脑在同一个 Wi-Fi，使用上面这个网址。",
+      joined: "已加入",
+      notJoined: "未加入",
+      details: "详情",
+      studentDetail: function (code) {
+        return "学生 " + code + " 的答题详情";
+      },
+      lastActivity: " · 最近活动：",
+      submissions: function (count) {
+        return " · 共 " + count + " 次提交";
+      },
+      noAttempts: "这个学生还没有提交过小测。",
+      module: "模块 ",
+      pre: "课前",
+      post: "课后",
+      question: function (number) {
+        return "第 " + number + " 题：";
+      },
+      unanswered: "未答",
+      correct: "正确",
+      wrong: "错误",
+      noAnswers: "没有保存答题选项。",
+      updated: "更新于 ",
+      refreshed: "已刷新。",
+      copySuccess: "学生入口网址已复制。",
+      copyFail: "复制失败，请手动选择网址。",
+      classNameRequired: "请填写课堂名称。",
+      countRange: "编号数量需要在 1–100 之间。",
+      creating: "正在创建…",
+      created: "课堂已创建。",
+      createClass: "创建课堂"
+    },
+    en: {
+      loginRequired: "Please log in first.",
+      requestFailed: "Request failed.",
+      noSessions: "No classes yet. Click “New class” to start.",
+      metaJoined: " · Joined ",
+      metaAnswers: " · Answers ",
+      people: "",
+      times: "",
+      networkNoLan:
+        "No local network address was found. Check whether the teacher's computer is connected to Wi-Fi or Ethernet.",
+      networkHint:
+        "Students must be on the same Wi-Fi as the teacher's computer. Use the address above.",
+      joined: "Joined",
+      notJoined: "Not joined",
+      details: "Details",
+      studentDetail: function (code) {
+        return "Student " + code + " details";
+      },
+      lastActivity: " · Last activity: ",
+      submissions: function (count) {
+        return (
+          " · " + count + " submission" + (count === 1 ? "" : "s")
+        );
+      },
+      noAttempts: "This student has not submitted a quiz yet.",
+      module: "Module ",
+      pre: "Pre-lesson",
+      post: "Post-lesson",
+      question: function (number) {
+        return "Q" + number + ": ";
+      },
+      unanswered: "No answer",
+      correct: "Correct",
+      wrong: "Incorrect",
+      noAnswers: "No answer options were saved.",
+      updated: "Updated ",
+      refreshed: "Refreshed.",
+      copySuccess: "Student entry URL copied.",
+      copyFail: "Copy failed. Please select the URL manually.",
+      classNameRequired: "Please enter a class name.",
+      countRange: "The number of codes must be between 1 and 100.",
+      creating: "Creating…",
+      created: "Class created.",
+      createClass: "Create class"
+    }
+  };
+  var T = TEXT[LANG];
+
   var state = {
     sessions: [],
     selectedId: null,
@@ -51,18 +147,24 @@
     if (Number.isNaN(date.getTime())) {
       return "—";
     }
-    return date.toLocaleString("zh-CN", { hour12: false });
+    return date.toLocaleString(LANG === "en" ? "en-US" : "zh-CN", {
+      hour12: false
+    });
   }
 
   function api(path, options) {
-    return fetch(path, options || {}).then(function (response) {
+    var opts = options || {};
+    opts.headers = Object.assign({}, opts.headers || {}, {
+      "Accept-Language": LANG === "en" ? "en" : "zh-CN"
+    });
+    return fetch(path, opts).then(function (response) {
       if (response.status === 401) {
         window.location.href = "index.html";
-        throw new Error("请先登录");
+        throw new Error(T.loginRequired);
       }
       return response.json().then(function (data) {
         if (!response.ok) {
-          throw new Error(data.error || "请求失败");
+          throw new Error(data.error || T.requestFailed);
         }
         return data;
       });
@@ -97,7 +199,7 @@
     if (!state.sessions.length) {
       if (sessionEmpty) {
         sessionEmpty.hidden = false;
-        sessionEmpty.textContent = "还没有课堂。点击“新建课堂”开始。";
+        sessionEmpty.textContent = T.noSessions;
       }
       return;
     }
@@ -119,11 +221,11 @@
       var meta = document.createElement("small");
       meta.textContent =
         session.code +
-        " · 已加入 " +
+        T.metaJoined +
         session.joinedCount +
         "/" +
         session.studentCount +
-        " · 答题 " +
+        T.metaAnswers +
         session.attemptCount;
 
       button.appendChild(name);
@@ -159,11 +261,11 @@
     document.querySelector("[data-session-name]").textContent = session.name;
     document.querySelector("[data-session-code]").textContent = session.code;
     document.querySelector("[data-summary-students]").textContent =
-      students.length + " 人";
+      students.length + T.people;
     document.querySelector("[data-summary-joined]").textContent =
-      joined + " 人";
+      joined + T.people;
     document.querySelector("[data-summary-attempts]").textContent =
-      attempts + " 次";
+      attempts + T.times;
     document.querySelector("[data-summary-last]").textContent =
       formatTime(lastActivity);
     document.querySelector("[data-join-url]").textContent =
@@ -177,8 +279,8 @@
         window.location.hostname === "::1";
       networkHint.textContent =
         localOnly && !state.lanUrls.length
-          ? "没有找到局域网地址。请检查老师电脑是否连接 Wi-Fi 或网线。"
-          : "学生需要和老师电脑在同一个 Wi-Fi，使用上面这个网址。";
+          ? T.networkNoLan
+          : T.networkHint;
     }
   }
 
@@ -193,9 +295,9 @@
       li.textContent = student.code;
       if (student.joined) {
         li.classList.add("is-joined");
-        li.title = "已加入";
+        li.title = T.joined;
       } else {
-        li.title = "未加入";
+        li.title = T.notJoined;
       }
       host.appendChild(li);
     });
@@ -216,7 +318,7 @@
       tr.appendChild(code);
 
       var joined = document.createElement("td");
-      joined.textContent = student.joined ? "已加入" : "未加入";
+      joined.textContent = student.joined ? T.joined : T.notJoined;
       if (!student.joined) {
         joined.className = "muted";
       }
@@ -238,7 +340,7 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "btn btn--ghost btn--small";
-      button.textContent = "详情";
+      button.textContent = T.details;
       button.setAttribute("data-student-id", String(student.id));
       detail.appendChild(button);
       tr.appendChild(detail);
@@ -270,20 +372,18 @@
     }
 
     panel.hidden = false;
-    title.textContent = "学生 " + student.code + " 的答题详情";
+    title.textContent = T.studentDetail(student.code);
     meta.textContent =
-      (student.joined ? "已加入" : "未加入") +
-      " · 最近活动：" +
+      (student.joined ? T.joined : T.notJoined) +
+      T.lastActivity +
       formatTime(student.lastSeen) +
-      " · 共 " +
-      student.attemptCount +
-      " 次提交";
+      T.submissions(student.attemptCount);
     list.textContent = "";
 
     if (!student.attempts.length) {
       var empty = document.createElement("li");
       empty.className = "empty-state";
-      empty.textContent = "这个学生还没有提交过小测。";
+      empty.textContent = T.noAttempts;
       list.appendChild(empty);
       return;
     }
@@ -301,10 +401,10 @@
         head.className = "attempt-card__head";
         var label = document.createElement("span");
         label.textContent =
-          "模块 " +
+          T.module +
           attempt.module +
           " · " +
-          (attempt.stage === "pre" ? "课前" : "课后") +
+          (attempt.stage === "pre" ? T.pre : T.post) +
           " · " +
           attempt.score +
           "/" +
@@ -322,18 +422,16 @@
           var item = document.createElement("li");
           item.className = answer.correct ? "is-correct" : "is-wrong";
           item.textContent =
-            "第 " +
-            answer.question +
-            " 题：" +
-            (answer.text || answer.value || "未答") +
-            "（" +
-            (answer.correct ? "正确" : "错误") +
-            "）";
+            T.question(answer.question) +
+            (answer.text || answer.value || T.unanswered) +
+            (LANG === "en" ? " (" : "（") +
+            (answer.correct ? T.correct : T.wrong) +
+            (LANG === "en" ? ")" : "）");
           answers.appendChild(item);
         });
         if (!answers.children.length) {
           var none = document.createElement("li");
-          none.textContent = "没有保存答题选项。";
+          none.textContent = T.noAnswers;
           answers.appendChild(none);
         }
         li.appendChild(answers);
@@ -402,7 +500,8 @@
 
         var lastRefresh = document.querySelector("[data-last-refresh]");
         if (lastRefresh) {
-          lastRefresh.textContent = "更新于 " + formatTime(new Date().toISOString());
+          lastRefresh.textContent =
+            T.updated + formatTime(new Date().toISOString());
         }
       })
       .catch(function (error) {
@@ -487,16 +586,18 @@
     var refresh = event.target.closest("[data-refresh]");
     if (refresh) {
       loadSessions(state.selectedId);
-      showToast("已刷新。");
+      showToast(T.refreshed);
       return;
     }
 
     var logout = event.target.closest("[data-logout]");
     if (logout) {
-      fetch("/api/teacher/logout", { method: "POST" })
-        .finally(function () {
-          window.location.href = "index.html";
-        });
+      fetch("/api/teacher/logout", {
+        method: "POST",
+        headers: { "Accept-Language": LANG === "en" ? "en" : "zh-CN" }
+      }).finally(function () {
+        window.location.href = "index.html";
+      });
       return;
     }
 
@@ -534,10 +635,10 @@
     if (copy) {
       copyText(joinBaseUrl() + "/")
         .then(function () {
-          showToast("学生入口网址已复制。");
+          showToast(T.copySuccess);
         })
         .catch(function () {
-          showToast("复制失败，请手动选择网址。", true);
+          showToast(T.copyFail, true);
         });
       return;
     }
@@ -563,19 +664,19 @@
       var count = Number(document.getElementById("session-count").value);
 
       if (!name) {
-        newSessionError.textContent = "请填写课堂名称。";
+        newSessionError.textContent = T.classNameRequired;
         newSessionError.hidden = false;
         return;
       }
       if (!Number.isFinite(count) || count < 1 || count > 100) {
-        newSessionError.textContent = "编号数量需要在 1–100 之间。";
+        newSessionError.textContent = T.countRange;
         newSessionError.hidden = false;
         return;
       }
 
       var button = document.getElementById("create-session-submit");
       button.disabled = true;
-      button.textContent = "正在创建…";
+      button.textContent = T.creating;
 
       api("/api/teacher/sessions", {
         method: "POST",
@@ -585,7 +686,7 @@
         .then(function (created) {
           closeNewSessionDialog();
           newSessionForm.reset();
-          showToast("课堂已创建。");
+          showToast(T.created);
           return loadSessions(created.session.id);
         })
         .catch(function (error) {
@@ -594,7 +695,7 @@
         })
         .finally(function () {
           button.disabled = false;
-          button.textContent = "创建课堂";
+          button.textContent = T.createClass;
         });
     });
   }

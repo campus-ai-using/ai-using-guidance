@@ -3,6 +3,41 @@
 
   var STORAGE_KEY = "school-session-v1";
   var toastTimer = null;
+  var LANG = (document.documentElement.lang || "zh")
+    .toLowerCase()
+    .indexOf("en") === 0
+    ? "en"
+    : "zh";
+  var TEXT = {
+    zh: {
+      classLabel: "课堂：",
+      codeLabel: " · 编号 ",
+      notJoined: "还没有加入课堂，答题不会被老师看到。",
+      home: "课堂首页",
+      join: "去加入课堂",
+      notJoinedToast: "未加入课堂，这次答题只保存在本机。",
+      submitted: "已提交给老师。",
+      sessionExpired: "课堂连接已失效，请重新加入。",
+      offline: "暂时连不上课堂服务，答题会先保存在本机。",
+      submitFailed: "提交失败，请检查网络。"
+    },
+    en: {
+      classLabel: "Class: ",
+      codeLabel: " · Code: ",
+      notJoined:
+        "You have not joined a class. Your answers will not be visible to the teacher.",
+      home: "Class home",
+      join: "Join class",
+      notJoinedToast:
+        "You have not joined a class. This answer is saved only on this device.",
+      submitted: "Submitted to your teacher.",
+      sessionExpired: "Your class session has expired. Please join again.",
+      offline:
+        "Cannot reach the class service right now. Your answer is saved on this device first.",
+      submitFailed: "Submission failed. Please check the connection."
+    }
+  };
+  var T = TEXT[LANG];
 
   function readSession() {
     try {
@@ -52,18 +87,18 @@
 
     if (session) {
       var label = document.createElement("span");
-      label.append("课堂：");
+      label.append(T.classLabel);
       var name = document.createElement("strong");
       name.textContent = session.session.name;
       label.appendChild(name);
-      label.append(" · 编号 ");
+      label.append(T.codeLabel);
       var code = document.createElement("strong");
       code.textContent = session.student.code;
       label.appendChild(code);
       banner.appendChild(label);
     } else {
       var warn = document.createElement("span");
-      warn.textContent = "还没有加入课堂，答题不会被老师看到。";
+      warn.textContent = T.notJoined;
       banner.appendChild(warn);
     }
 
@@ -73,7 +108,7 @@
 
     var link = document.createElement("a");
     link.href = "../index.html";
-    link.textContent = session ? "课堂首页" : "去加入课堂";
+    link.textContent = session ? T.home : T.join;
     banner.appendChild(link);
 
     return banner;
@@ -94,7 +129,7 @@
   function submitAttempt(detail) {
     var session = readSession();
     if (!session) {
-      showToast("未加入课堂，这次答题只保存在本机。", true);
+      showToast(T.notJoinedToast, true);
       return;
     }
 
@@ -102,6 +137,7 @@
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Accept-Language": LANG === "en" ? "en" : "zh-CN",
         Authorization: "Bearer " + session.token
       },
       body: JSON.stringify({
@@ -115,20 +151,25 @@
       .then(function (response) {
         return response.json().then(function (data) {
           if (!response.ok) {
-            throw new Error(data.error || "提交失败");
+            var error = new Error(data.error || T.submitFailed);
+            error.status = response.status;
+            throw error;
           }
           return data;
         });
       })
       .then(function () {
-        showToast("已提交给老师。");
+        showToast(T.submitted);
       })
       .catch(function (error) {
-        if (String(error.message).indexOf("登录状态") !== -1) {
+        if (
+          error.status === 401 ||
+          String(error.message).indexOf("登录状态") !== -1
+        ) {
           clearSession();
           renderBanner(null);
         }
-        showToast(error.message || "提交失败，请检查网络。", true);
+        showToast(error.message || T.submitFailed, true);
       });
   }
 
@@ -142,6 +183,7 @@
 
     fetch("/api/student/me", {
       headers: {
+        "Accept-Language": LANG === "en" ? "en" : "zh-CN",
         Authorization: "Bearer " + session.token
       }
     })
@@ -149,13 +191,13 @@
         if (response.status === 401) {
           clearSession();
           renderBanner(null);
-          showToast("课堂连接已失效，请重新加入。", true);
+          showToast(T.sessionExpired, true);
           return null;
         }
         return response.json();
       })
       .catch(function () {
-        showToast("暂时连不上课堂服务，答题会先保存在本机。", true);
+        showToast(T.offline, true);
       });
   }
 

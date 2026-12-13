@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>AI Classroom · Campus Edition</title>
+  <meta name="description" content="AI Classroom Campus Edition: teachers create a class, students join with anonymous codes, and learning stays on the local network.">
+  <link rel="icon" href="../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/school.css">
+  <script src="../js/school-join.js" defer></script>
+</head>
+<body class="school-body" data-page="school-home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AI Classroom Campus Edition home">
+        <img src="../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI Classroom
+          <small>Campus Edition · Be a friend to AI—and its coach</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Class home</a></li>
+          <li><a href="modules/1-effective.html">Four modules</a></li>
+          <li><a href="index.html#join">Join class</a></li>
+          <li><a href="../index.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="school-hero">
+      <div class="container school-hero__grid">
+        <div>
+          <p class="eyebrow">Campus Edition · Runs on the teacher's computer</p>
+          <h1>Welcome to<br><span>AI Classroom</span></h1>
+          <p class="lede">
+            Ask your teacher for the <strong>class code</strong> and your <strong>anonymous code</strong>. Do not enter your real name; the teacher only sees your code and answers.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#join">Enter class code</a>
+            <a class="btn btn--ghost" href="modules/1-effective.html">Preview the modules</a>
+          </div>
+        </div>
+        <div>
+          <img class="school-hero__mascot" src="../images/mascot.svg" alt="Xiao Wen the robot waving" width="280" height="280">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="join">
+      <div class="container">
+        <div class="join-card" id="join-card">
+          <h2>Join a class</h2>
+          <p>Your teacher will give you the class code and anonymous code. Ask your teacher if you do not have them.</p>
+
+          <p class="form-error" id="join-error" hidden></p>
+          <p class="form-success" id="join-success" hidden></p>
+
+          <div id="joined-panel" hidden>
+            <p>You have joined:</p>
+            <p><strong id="joined-session">—</strong></p>
+            <p class="form-help">Your anonymous code: <strong id="joined-code">—</strong></p>
+            <div class="join-card__actions">
+              <a class="btn btn--primary" id="continue-link" href="modules/1-effective.html">Continue learning</a>
+              <button class="btn btn--ghost" type="button" id="switch-session">Switch class</button>
+            </div>
+          </div>
+
+          <form id="join-form" novalidate>
+            <div class="form-field">
+              <label for="session-code">Class code</label>
+              <input id="session-code" name="sessionCode" type="text" inputmode="text"
+                autocomplete="off" autocapitalize="characters" spellcheck="false"
+                placeholder="For example: K7M2Q9" maxlength="8" required>
+              <span class="form-help">Your teacher will write it on the board. It is usually 6 letters and numbers.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="student-code">Anonymous code</label>
+              <input id="student-code" name="studentCode" type="text" inputmode="text"
+                autocomplete="off" spellcheck="false" placeholder="For example: 01" maxlength="6" required>
+              <span class="form-help">Do not enter your real name. Your teacher assigns a code such as 01, 02, or 03.</span>
+            </div>
+
+            <div class="join-card__actions">
+              <button class="btn btn--primary" type="submit" id="join-submit">Join class</button>
+            </div>
+          </form>
+
+          <p class="join-card__meta">
+            Class data is stored only on the teacher's computer and is not uploaded to the internet. You need to enter the class code again on a different device.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>AI Classroom</h2>
+          <p>The Campus Edition runs on the teacher's computer over the local network. Students do not need to register or enter real names.</p>
+        </div>
+        <div>
+          <h3>Learn</h3>
+          <ul>
+            <li><a href="modules/1-effective.html">Module 1 · Effective use</a></li>
+            <li><a href="modules/2-critical.html">Module 2 · Critical thinking</a></li>
+            <li><a href="modules/3-responsible.html">Module 3 · Responsible use</a></li>
+            <li><a href="modules/4-independent.html">Module 4 · Independent thinking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="index.html#join">Join class</a></li>
+            <li><span class="muted">Data stays on the teacher's computer</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="year">2026</span> AI Classroom · Campus Edition · Data stays on the teacher's computer</p>
+    </div>
+  </footer>
+</body>
+</html>

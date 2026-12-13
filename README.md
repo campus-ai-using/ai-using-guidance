@@ -1,16 +1,70 @@
-# ai-using-guidance
+<div align="center">
+  <img src="web/images/mascot.svg" width="110" alt="小问机器人">
+</div>
 
-[中文](README.md) · [English](README.en.md)
+<h1 align="center">ai-using-guidance</h1>
 
-> 项目名：`ai-using-guidance`　课程名：**AI 小课堂**
->
+<p align="center">
+  <strong>AI 小课堂</strong><br>
+  给小学生的免费 AI 素养课<br>
+  <em>Be a friend to AI—and its coach.</em>
+</p>
+
+<p align="center">
+  <a href="https://campus-ai-using.github.io/ai-using-guidance/">中文站</a> ·
+  <a href="https://campus-ai-using.github.io/ai-using-guidance/en/">English site</a> ·
+  <a href="school/README.md">校园版</a> ·
+  <a href="https://github.com/campus-ai-using/ai-using-guidance/issues/new">反馈</a>
+</p>
+
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-active-0f766e?style=flat-square">
+  <img alt="Public site" src="https://img.shields.io/badge/public%20site-live-0f766e?style=flat-square">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-%E4%B8%AD%E6%96%87%20%7C%20English-f59e0b?style=flat-square">
+  <img alt="Campus" src="https://img.shields.io/badge/campus-Node.js-339933?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="Privacy" src="https://img.shields.io/badge/privacy-no%20student%20tracking-126c34?style=flat-square">
+</p>
+
+<p align="center">[中文](README.md) · [English](README.en.md)</p>
+
+---
+
+## 项目一览
+
+| 项目 | 说明 |
+|---|---|
+| **公开版** | 中英文静态网站，部署在 GitHub Pages |
+| **校园版** | 老师电脑 + 局域网，Node.js 后端，老师后台 |
+| **四个模块** | 有效使用 · 批判思考 · 负责任 · 独立思考 |
+| **技术栈** | 原生 HTML / CSS / JS · Node.js 18+ · 本地 JSON |
+| **隐私** | 公开版不收集信息；校园版只使用匿名编号 |
+| **状态** | 公开版已上线；校园版已完成；课堂测试待开始 |
+
+## 架构
+
+```mermaid
+flowchart LR
+    A["web/ 中文"] --> P["GitHub Pages"]
+    B["web/en/ English"] --> P
+    C["school/ 校园版"] --> L["老师电脑"]
+    L --> T["老师后台 /teacher/"]
+    L --> S["学生页面 / 和 /en/"]
+```
+
+## 快速入口
+
+| 我想…… | 去哪里 |
+|---|---|
+| 直接体验 | [中文站](https://campus-ai-using.github.io/ai-using-guidance/) · [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) |
+| 本地运行 | [快速开始](#quick-start) |
+| 查看校园版 | [校园版说明](school/README.md) |
+| 反馈 | [反馈与联系](#feedback) |
+
+---
+
 > 一个免费的 AI 素养学习项目：帮助小学生有效、批判、负责任地使用 AI，并保持独立思考。
 >
 > A free AI literacy project that helps primary school students learn to use AI effectively, critically and responsibly, while keeping their own independent thinking.
-
-[中文在线体验](https://campus-ai-using.github.io/ai-using-guidance/) · [English site](https://campus-ai-using.github.io/ai-using-guidance/en/) · [校园版说明](school/README.md) · [提交 Issue](https://github.com/campus-ai-using/ai-using-guidance/issues/new)
-
----
 
 ## 1. 项目简介
 
@@ -58,7 +112,10 @@
 - 学生使用**匿名编号**，不填写真实姓名
 - 学生页面**没有老师后台入口**
 - 老师可以查看每个编号的模块 1–4 课前 / 课后成绩、每道题选项，并导出 CSV
+- 中文 / 英文两个界面：中文入口 `/`，英文入口 `/en/`
 - iPad / 手机只作为访问终端；服务需要运行在 Windows / macOS / Linux 电脑上
+
+<a id="quick-start"></a>
 
 ## 3. 快速开始
 
@@ -111,6 +168,13 @@ http://localhost:3210/teacher/
 
 ```text
 http://<老师电脑局域网 IP>:3210/
+```
+
+英文入口：
+
+```text
+http://<老师电脑局域网 IP>:3210/en/
+http://localhost:3210/en/teacher/
 ```
 
 第一次使用：
@@ -179,7 +243,7 @@ ai-using-guidance/
 │   └── README.md
 ├── school/                     # 校园版
 │   ├── server/                 # Node.js 后端
-│   ├── public/                 # 学生页面 + 老师后台
+│   ├── public/                 # 学生页面 + 老师后台（含 en/ 英文版）
 │   ├── launcher/               # Windows / macOS / Linux 启动器 + 离线包说明
 │   ├── tools/sync-content.mjs  # 从 web/ 同步模块内容
 │   ├── data/                   # 本地数据库（不提交）
@@ -204,6 +268,8 @@ ai-using-guidance/
 - 两个版本都不接入真实 AI 聊天，所有“AI 回答”都是预先写好的示例
 - GitHub Issue 是公开的，不要写学生姓名、学校、照片或课堂原始数据
 - 课堂数据请使用校园版老师后台，或通过项目邮箱提交汇总结果
+
+<a id="feedback"></a>
 
 ## 8. 反馈与联系
 
@@ -230,6 +296,7 @@ ai-using-guidance/
 | 学习进度 / 清除进度 | 通过 |
 | 校园版首次设置密码 | 通过 |
 | 校园版登录 / 新建课堂 | 通过 |
+| 校园版中英文界面 | 通过 |
 | 学生加入课堂 / 提交小测 | 通过 |
 | 老师后台查看成绩与每题选项 | 通过 |
 | 导出成绩 / 答题明细 CSV | 通过 |
@@ -262,7 +329,7 @@ ai-using-guidance/
 - [x] 完成模块 1–4
 - [x] 完成公开静态版 `web/`
 - [x] 完成公开版中英文两个版本
-- [x] 完成校园版 `school/`（后端、老师后台、启动器）
+- [x] 完成校园版 `school/`（后端、老师后台、启动器、中英文界面）
 - [x] 填写项目联系邮箱
 - [x] 部署 GitHub Pages
 - [ ] 合作者 review

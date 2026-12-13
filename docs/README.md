@@ -24,7 +24,7 @@
 ## 当前状态
 
 - 公开静态版：已完成，中英文两个版本（`web/` 和 `web/en/`）
-- 校园版：已完成，位于 `school/`
+- 校园版：已完成，位于 `school/`，包含中英文界面
 - 启动器：Windows / macOS / Linux 脚本已就绪
 - 反馈渠道：公开 GitHub Issue + 项目邮箱（主要 `butelebao7@gmail.com`，备用 `khankhulun@gmail.com`）
 - 课堂测试：尚未开始

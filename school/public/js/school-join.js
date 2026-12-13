@@ -3,6 +3,32 @@
 
   var STORAGE_KEY = "school-session-v1";
   var PROGRESS_KEY = "campus-ai-progress-v1";
+  var LANG = (document.documentElement.lang || "zh")
+    .toLowerCase()
+    .indexOf("en") === 0
+    ? "en"
+    : "zh";
+  var TEXT = {
+    zh: {
+      busy: "正在进入…",
+      submit: "进入课堂",
+      joinFailed: "加入失败",
+      success: "加入成功，正在进入课堂…",
+      network:
+        "连不上课堂服务。请确认老师电脑已经启动，并且你和老师在同一个 Wi-Fi。",
+      required: "请填写课堂码和匿名编号。"
+    },
+    en: {
+      busy: "Joining…",
+      submit: "Join class",
+      joinFailed: "Could not join",
+      success: "Joined! Entering the class…",
+      network:
+        "Cannot reach the class service. Make sure the teacher's computer is running and you are on the same Wi-Fi.",
+      required: "Please enter the class code and anonymous code."
+    }
+  };
+  var T = TEXT[LANG];
   var form = document.getElementById("join-form");
   var errorBox = document.getElementById("join-error");
   var successBox = document.getElementById("join-success");
@@ -85,7 +111,7 @@
   function setBusy(isBusy) {
     if (submitButton) {
       submitButton.disabled = isBusy;
-      submitButton.textContent = isBusy ? "正在进入…" : "进入课堂";
+      submitButton.textContent = isBusy ? T.busy : T.submit;
     }
   }
 
@@ -98,13 +124,16 @@
 
     fetch("/api/join", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Accept-Language": LANG === "en" ? "en" : "zh-CN"
+      },
       body: JSON.stringify({ sessionCode: sessionCode, studentCode: studentCode })
     })
       .then(function (response) {
         return response.json().then(function (data) {
           if (!response.ok) {
-            throw new Error(data.error || "加入失败");
+            throw new Error(data.error || T.joinFailed);
           }
           return data;
         });
@@ -122,7 +151,7 @@
         }
         saveSession(data);
         renderJoined(data);
-        showSuccess("加入成功，正在进入课堂…");
+        showSuccess(T.success);
         window.setTimeout(function () {
           window.location.href = "modules/1-effective.html";
         }, 500);
@@ -130,7 +159,7 @@
       .catch(function (error) {
         var message = error && error.message ? error.message : "";
         if (!message || message === "Failed to fetch") {
-          message = "连不上课堂服务。请确认老师电脑已经启动，并且你和老师在同一个 Wi-Fi。";
+          message = T.network;
         }
         showError(message);
       })
@@ -152,7 +181,7 @@
       ).trim();
 
       if (!sessionCode || !studentCode) {
-        showError("请填写课堂码和匿名编号。");
+        showError(T.required);
         return;
       }
 

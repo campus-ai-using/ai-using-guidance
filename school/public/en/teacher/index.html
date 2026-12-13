@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Teacher Dashboard · AI Classroom Campus Edition</title>
+  <meta name="description" content="AI Classroom Campus Edition teacher dashboard: set a password or sign in to view anonymous class records.">
+  <link rel="icon" href="../../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/school.css">
+  <script src="../../js/teacher-login.js" defer></script>
+</head>
+<body class="school-body" data-page="teacher-login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI Classroom Campus Edition home">
+        <img src="../../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI Classroom
+          <small>Campus Edition · Teacher dashboard</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../index.html">Student entry</a></li>
+          <li><a href="index.html" aria-current="page">Teacher dashboard</a></li>
+          <li><a href="../../teacher/index.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container teacher-login-wrap">
+      <section class="teacher-login" aria-labelledby="login-title">
+        <p class="eyebrow">Teacher dashboard</p>
+        <h1 id="login-title">Checking the service…</h1>
+        <p id="login-desc">First use requires setting a teacher password; after that, sign in with the password.</p>
+
+        <p class="form-error" id="login-error" hidden></p>
+        <p class="form-success" id="login-success" hidden></p>
+
+        <form id="setup-form" hidden novalidate>
+          <div class="form-field">
+            <label for="setup-password">Set a teacher password</label>
+            <input id="setup-password" type="password" autocomplete="new-password"
+              placeholder="At least 6 characters" minlength="6" required>
+            <span class="form-help">Remember this password. If you forget it, you will need to delete the data file and set it again.</span>
+          </div>
+          <div class="form-field">
+            <label for="setup-confirm">Enter it again</label>
+            <input id="setup-confirm" type="password" autocomplete="new-password"
+              placeholder="Enter the password again" minlength="6" required>
+          </div>
+          <button class="btn btn--primary" type="submit" id="setup-submit">Set password and enter dashboard</button>
+        </form>
+
+        <form id="login-form" hidden novalidate>
+          <div class="form-field">
+            <label for="login-password">Teacher password</label>
+            <input id="login-password" type="password" autocomplete="current-password"
+              placeholder="Enter the teacher password" required>
+          </div>
+          <button class="btn btn--primary" type="submit" id="login-submit">Sign in</button>
+        </form>
+
+        <p class="teacher-login__foot">
+          Student entry: <a href="../index.html">Back to the class home</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-bottom">© <span id="year">2026</span> AI Classroom · Campus Edition · Data stays on the teacher's computer</p>
+    </div>
+  </footer>
+</body>
+</html>

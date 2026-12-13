@@ -104,6 +104,31 @@ function isLocalRequest(req) {
   );
 }
 
+function wantsEnglish(req) {
+  return String(req.headers["accept-language"] || "")
+    .toLowerCase()
+    .startsWith("en");
+}
+
+function msg(req, zh, en) {
+  return wantsEnglish(req) ? en : zh;
+}
+
+const JOIN_ERRORS_EN = {
+  "请填写课堂码和匿名编号":
+    "Please enter the class code and anonymous code.",
+  "课堂码不存在，请向老师确认":
+    "Class code not found. Please check with your teacher.",
+  "匿名编号不在这个课堂里，请向老师确认":
+    "That anonymous code is not in this class. Please check with your teacher."
+};
+
+const ATTEMPT_ERRORS_EN = {
+  "登录状态已失效，请重新加入课堂":
+    "Your session has expired. Please join the class again.",
+  "模块编号不正确": "Invalid module number."
+};
+
 function studentToken(req) {
   const header = req.headers.authorization || "";
   if (header.startsWith("Bearer ")) {
@@ -153,7 +178,7 @@ function readJsonBody(req) {
     req.on("data", (chunk) => {
       body += chunk;
       if (body.length > 1024 * 1024) {
-        reject(new Error("请求内容太大"));
+        reject(new Error(msg(req, "请求内容太大", "Request body is too large")));
         req.destroy();
       }
     });
@@ -165,7 +190,7 @@ function readJsonBody(req) {
       try {
         resolve(JSON.parse(body));
       } catch (error) {
-        reject(new Error("请求格式不正确"));
+        reject(new Error(msg(req, "请求格式不正确", "Invalid request format")));
       }
     });
     req.on("error", reject);
@@ -254,20 +279,32 @@ async function handleApi(req, res, pathname) {
   if (req.method === "POST" && pathname === "/api/teacher/setup") {
     if (!isLocalRequest(req)) {
       sendJson(res, 403, {
-        error: "首次设置需要在老师电脑上完成，请回到启动服务的电脑操作"
+        error: msg(
+          req,
+          "首次设置需要在老师电脑上完成，请回到启动服务的电脑操作",
+          "First-time setup must be completed on the teacher's computer."
+        )
       });
       return true;
     }
 
     if (store.hasPassword()) {
-      sendJson(res, 409, { error: "老师密码已经设置过了，请直接登录" });
+      sendJson(res, 409, {
+        error: msg(
+          req,
+          "老师密码已经设置过了，请直接登录",
+          "The teacher password has already been set. Please sign in."
+        )
+      });
       return true;
     }
 
     const body = await readJsonBody(req);
     const password = String(body.password || "");
     if (password.length < 6) {
-      sendJson(res, 400, { error: "密码至少需要 6 位" });
+      sendJson(res, 400, {
+        error: msg(req, "密码至少需要 6 位", "Password must be at least 6 characters.")
+      });
       return true;
     }
 
@@ -281,7 +318,13 @@ async function handleApi(req, res, pathname) {
 
   if (req.method === "POST" && pathname === "/api/teacher/login") {
     if (!store.hasPassword()) {
-      sendJson(res, 409, { error: "还没有设置老师密码，请先完成首次设置" });
+      sendJson(res, 409, {
+        error: msg(
+          req,
+          "还没有设置老师密码，请先完成首次设置",
+          "The teacher password has not been set. Complete first-time setup first."
+        )
+      });
       return true;
     }
 
@@ -293,7 +336,9 @@ async function handleApi(req, res, pathname) {
 
     if (!safeEqualHex(actual, expected)) {
       await new Promise((resolve) => setTimeout(resolve, 350));
-      sendJson(res, 401, { error: "密码不正确" });
+      sendJson(res, 401, {
+        error: msg(req, "密码不正确", "Incorrect password.")
+      });
       return true;
     }
 
@@ -312,7 +357,9 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname.startsWith("/api/teacher/") && !isTeacher(req)) {
-    sendJson(res, 401, { error: "请先登录老师后台" });
+    sendJson(res, 401, {
+      error: msg(req, "请先登录老师后台", "Please sign in to the teacher dashboard first.")
+    });
     return true;
   }
 
@@ -338,7 +385,9 @@ async function handleApi(req, res, pathname) {
     if (req.method === "GET" && !exportKind) {
       const data = store.getSession(sessionId);
       if (!data) {
-        sendJson(res, 404, { error: "课堂不存在" });
+        sendJson(res, 404, {
+          error: msg(req, "课堂不存在", "Class not found.")
+        });
         return true;
       }
       sendJson(res, 200, { ...data, lanUrls: lanUrls(PORT) });
@@ -348,7 +397,9 @@ async function handleApi(req, res, pathname) {
     if (req.method === "GET" && exportKind) {
       const data = store.getSession(sessionId);
       if (!data) {
-        sendJson(res, 404, { error: "课堂不存在" });
+        sendJson(res, 404, {
+          error: msg(req, "课堂不存在", "Class not found.")
+        });
         return true;
       }
       if (exportKind === "export/scores.csv") {
@@ -374,7 +425,11 @@ async function handleApi(req, res, pathname) {
       const result = store.join(body.sessionCode, body.studentCode);
       sendJson(res, 200, result);
     } catch (error) {
-      sendJson(res, 400, { error: error.message });
+      const message = wantsEnglish(req)
+        ? JOIN_ERRORS_EN[error.message] ||
+          "Could not join. Please check the class code and anonymous code."
+        : error.message;
+      sendJson(res, 400, { error: message });
     }
     return true;
   }
@@ -382,7 +437,13 @@ async function handleApi(req, res, pathname) {
   if (req.method === "GET" && pathname === "/api/student/me") {
     const data = store.getStudentAttempts(studentToken(req));
     if (!data) {
-      sendJson(res, 401, { error: "登录状态已失效，请重新加入课堂" });
+      sendJson(res, 401, {
+        error: msg(
+          req,
+          "登录状态已失效，请重新加入课堂",
+          "Your session has expired. Please join the class again."
+        )
+      });
       return true;
     }
     sendJson(res, 200, data);
@@ -395,7 +456,11 @@ async function handleApi(req, res, pathname) {
       const attempt = store.saveAttempt(studentToken(req), body);
       sendJson(res, 201, { ok: true, attempt });
     } catch (error) {
-      sendJson(res, 400, { error: error.message });
+      const message = wantsEnglish(req)
+        ? ATTEMPT_ERRORS_EN[error.message] ||
+          "Could not save the answer. Please try again."
+        : error.message;
+      sendJson(res, 400, { error: message });
     }
     return true;
   }
@@ -414,7 +479,13 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     console.error("[server]", error);
     if (!res.headersSent) {
-      sendJson(res, 500, { error: "服务器出错了，请查看启动窗口的提示" });
+      sendJson(res, 500, {
+        error: msg(
+          req,
+          "服务器出错了，请查看启动窗口的提示",
+          "The server encountered an error. Check the launch window for details."
+        )
+      });
     } else {
       res.end();
     }

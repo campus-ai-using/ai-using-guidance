@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Class Data · AI Classroom Campus Edition</title>
+  <meta name="description" content="AI Classroom Campus Edition teacher dashboard: view class records, anonymous scores, and export CSV files.">
+  <link rel="icon" href="../../images/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/school.css">
+  <script src="../../js/teacher-dashboard.js" defer></script>
+</head>
+<body class="school-body" data-page="teacher-dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="AI Classroom Campus Edition home">
+        <img src="../../images/mascot.svg" alt="" width="42" height="42">
+        <span>
+          AI Classroom
+          <small>Campus Edition · Teacher dashboard</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../index.html">Student entry</a></li>
+          <li><a href="index.html">Teacher dashboard</a></li>
+          <li><a href="../../teacher/dashboard.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container teacher-shell">
+      <div class="teacher-topbar">
+        <div>
+          <p class="eyebrow">Teacher dashboard</p>
+          <h1>Class data</h1>
+        </div>
+        <div class="teacher-topbar__actions">
+          <button class="btn btn--ghost btn--small" type="button" data-refresh>Refresh</button>
+          <button class="btn btn--ghost btn--small" type="button" data-logout>Sign out</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <aside class="panel">
+          <div class="toolbar">
+            <h2>Classes</h2>
+            <span class="toolbar__spacer"></span>
+            <button class="btn btn--primary btn--small" type="button" data-new-session>New class</button>
+          </div>
+          <p class="form-help">Each class gets a class code and a set of anonymous codes.</p>
+          <ul class="session-list" data-session-list></ul>
+          <p class="loading" data-session-empty>Loading classes…</p>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="empty-state" data-empty>Select a class on the left, or create a new one.</div>
+
+          <section class="panel" data-session-panel hidden aria-labelledby="session-title">
+            <div class="toolbar">
+              <h2 id="session-title" data-session-name>Class</h2>
+              <span class="toolbar__spacer"></span>
+              <button class="btn btn--ghost btn--small" type="button" data-export-scores>Export scores CSV</button>
+              <button class="btn btn--ghost btn--small" type="button" data-export-attempts>Export answer details CSV</button>
+            </div>
+
+            <ul class="session-summary">
+              <li>Class code: <strong data-session-code>—</strong></li>
+              <li>Students: <strong data-summary-students>—</strong></li>
+              <li>Joined: <strong data-summary-joined>—</strong></li>
+              <li>Submissions: <strong data-summary-attempts>—</strong></li>
+              <li>Last activity: <strong data-summary-last>—</strong></li>
+            </ul>
+
+            <div class="join-box">
+              <span>Student entry</span>
+              <span class="join-box__url" data-join-url>—</span>
+              <button class="btn btn--ghost btn--small" type="button" data-copy-url>Copy entry URL</button>
+            </div>
+            <p class="form-help" data-network-hint>Students must be on the same Wi-Fi as the teacher's computer.</p>
+
+            <h3>Anonymous codes (green = joined)</h3>
+            <ul class="code-grid" data-code-grid></ul>
+
+            <div class="toolbar" style="margin-top: 1.2rem;">
+              <h3 style="margin: 0;">Student answer records</h3>
+              <span class="toolbar__spacer"></span>
+              <span class="form-help" data-last-refresh>—</span>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 0.6rem;">
+              <table>
+                <caption class="sr-only">Student answer records</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Joined</th>
+                    <th scope="col">Module 1<br>pre</th>
+                    <th scope="col">Module 1<br>post</th>
+                    <th scope="col">Module 2<br>pre</th>
+                    <th scope="col">Module 2<br>post</th>
+                    <th scope="col">Module 3<br>pre</th>
+                    <th scope="col">Module 3<br>post</th>
+                    <th scope="col">Module 4<br>pre</th>
+                    <th scope="col">Module 4<br>post</th>
+                    <th scope="col">Last activity</th>
+                    <th scope="col">Details</th>
+                  </tr>
+                </thead>
+                <tbody data-student-rows></tbody>
+              </table>
+            </div>
+
+            <p class="table-note">
+              Shows the latest pre-lesson/post-lesson score for each module. Click “Details” to see the selected answer for each question.
+            </p>
+
+            <div class="detail-panel" data-detail hidden>
+              <h3 data-detail-title>Student details</h3>
+              <p class="form-help" data-detail-meta></p>
+              <ul class="attempt-list" data-detail-attempts></ul>
+              <button class="btn btn--ghost btn--small" type="button" data-close-detail>Close details</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="new-session-dialog" aria-labelledby="new-session-title">
+    <form method="dialog" id="new-session-form">
+      <h2 id="new-session-title">New class</h2>
+      <p class="form-help">Use a class or course name, for example “Grade 4, Class 1”.</p>
+      <p class="form-error" id="new-session-error" hidden></p>
+
+      <div class="form-field">
+        <label for="session-name">Class name</label>
+        <input id="session-name" name="name" type="text" maxlength="60" required
+          placeholder="For example: Grade 4, Class 1">
+      </div>
+
+      <div class="form-field">
+        <label for="session-count">Number of anonymous codes</label>
+        <input id="session-count" name="studentCount" type="number" min="1" max="100" value="30" required>
+        <span class="form-help">The system generates codes such as 01–30. Print them or write them on the board for students.</span>
+      </div>
+
+      <div class="join-card__actions">
+        <button class="btn btn--primary" type="submit" value="create" id="create-session-submit">Create class</button>
+        <button class="btn btn--ghost" type="button" value="cancel" data-close-dialog>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-bottom">© <span id="year">2026</span> AI Classroom · Campus Edition · Data stays on the teacher's computer</p>
+    </div>
+  </footer>
+</body>
+</html>

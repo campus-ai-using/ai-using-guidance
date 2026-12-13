@@ -4,6 +4,17 @@
 
 > 学生页面**没有老师后台入口**。老师入口只在老师电脑上访问。
 
+## 0. 中英文版本
+
+校园版提供中文和英文界面，学生页 / 老师后台可以在顶部切换语言。
+
+- 中文学生入口：`http://<老师电脑局域网 IP>:3210/`
+- 英文学生入口：`http://<老师电脑局域网 IP>:3210/en/`
+- 中文老师后台：`http://localhost:3210/teacher/`
+- 英文老师后台：`http://localhost:3210/en/teacher/`
+
+英文模块由 `web/en/modules/` 同步生成，路径为 `school/public/en/modules/`。
+
 ## 1. 需要什么
 
 - 一台老师电脑：Windows 10/11、macOS 或 Linux
