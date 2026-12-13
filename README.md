@@ -73,7 +73,7 @@
 ### 计划的目录结构
 
 ```
-Campus-ai-health/
+plan-first-step/
 ├── index.html          # 首页：介绍 + 进入 4 个模块
 ├── modules/
 │   ├── 1-effective.html
@@ -124,7 +124,7 @@ Campus-ai-health/
 
 1. 把仓库克隆到本地：
    ```bash
-   git clone https://github.com/butele920-bit/campus-ai-health.git
+   git clone https://github.com/campus-ai-using/plan-first-step.git
    ```
 2. 做新功能时先建一个分支，例如 `module-2-critical`
 3. 完成后发起 Pull Request，**请另一位成员看过再合并**
